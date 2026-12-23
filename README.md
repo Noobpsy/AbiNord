@@ -1,10 +1,18 @@
 # AbiNord
 
-**Werbefreie Notenverwaltung für die Oberstufe · Beta 0.1.0**
+**Werbefreie Notenverwaltung für die Oberstufe · Beta 0.2.2**
 
-[Beta im Browser öffnen](https://abinord-beta.dependablemast32.chatgpt.site/)
+[Beta öffnen](https://noobpsy.github.io/AbiNord/) · [Versionsverlauf](CHANGELOG.md) · [Feedback geben](https://github.com/Noobpsy/AbiNord/issues)
 
 Ich wollte meine Noten ohne Werbung im Blick behalten und sie beim Handywechsel mitnehmen können. Daraus ist AbiNord entstanden. Die App lässt sich ohne Konto ausprobieren und nach der ersten Einrichtung offline nutzen.
+
+## Was ist neu?
+
+- **0.2.2** · Notenvorschau und Haptik
+- **0.2.1** · Hell und dunkel
+- **0.2.0** · Zeugnisse, Fächer und Abiturziel
+
+In der App findest du alle Änderungen unter **Einstellungen → AbiNord → Was ist neu?** Falls noch die vorherige Version erscheint, schließe alle AbiNord-Fenster und öffne die App online erneut. Deine Browserdaten solltest du dabei behalten.
 
 ## Erste Schritte
 

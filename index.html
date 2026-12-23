@@ -161,12 +161,503 @@ table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}td,t
  .four button:disabled{opacity:.55}
  #modal #form:has(.termSet)>.flex{flex-wrap:wrap}
  #modal #form:has(.termSet) #del{width:100%;margin-top:5px}
- #betaHelp{width:min(94%,450px);max-height:88dvh;overflow:auto}#betaHelp p{overflow-wrap:anywhere}#betaHelp button[hidden]{display:none}#betaHelp h2{margin:0}#betaHelp #offlineStatus{color:var(--a);font-weight:600}.installHint{margin-top:12px;width:100%;font-size:14px;color:var(--a)}</style>
-<body><dialog id="betaHelp" aria-label="Installieren und teilen"></dialog><dialog id="termManager" aria-label="Fächer nach Halbjahr"></dialog><dialog id="examPicker"></dialog><dialog id="collision"></dialog><dialog id="recovery"></dialog><div role="status" id="writeStatus" hidden></div><main id="deck"><article></article><article></article><article></article></main><nav id="nav" aria-label="Bereiche"><i id="pill"></i></nav><input id="reports" type="file" accept=".pdf,image/jpeg,image/png,image/webp" multiple style="display:none"><dialog id="sheet" aria-labelledby="sheetTitle"></dialog><dialog id="stateDialog" aria-label="Bundesland wählen"></dialog><dialog id="planner" aria-labelledby="planTitle"></dialog><dialog id="tour" aria-labelledby="lessonTitle"></dialog><dialog id="verify" aria-labelledby="verifyTitle"></dialog><dialog id="modal"></dialog><input type="file" id="file" accept=".json,application/json" style="display:none"><script>
+ #betaHelp{width:min(94%,450px);max-height:88dvh;overflow:auto}#betaHelp p{overflow-wrap:anywhere}#betaHelp button[hidden]{display:none}#betaHelp h2{margin:0}#betaHelp #offlineStatus{color:var(--a);font-weight:600}.installHint{margin-top:12px;width:100%;font-size:14px;color:var(--a)}body{--surface:#fff;--warning:#8d4600}
+#lab{width:min(94%,510px);max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+#lab header{background:var(--surface);position:sticky;top:-2px;z-index:3;padding:6px 0}
+#lab h2{margin:0}
+#lab .seg{margin:16px 0}
+#lab input[type=range],progress{width:100%;accent-color:var(--a);padding:0}
+.courseRow,.trendBar{display:grid;grid-template-columns:1fr 44px 44px;width:100%;align-items:center;gap:6px;margin-top:8px}
+.courseRow .bare{text-align:left;overflow-wrap:anywhere}
+.courseRow small,.metrics b,.markrow small,.goal small{display:block}
+.trendBar{grid-template-columns:auto 1fr auto}
+.trendBar .track{margin:0;background:var(--line)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}
+.metrics button{font-size:12px;padding:10px 0}
+.metrics b{font-size:15px;margin-top:4px}
+.metrics .primary b{color:inherit}
+.goal{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:17px}
+.goal progress{display:block;height:10px;margin:7px 0}
+.issue{display:block;color:var(--a);padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
+details{margin:12px 0}summary{cursor:pointer;color:var(--a);font-weight:600;padding:8px 0}
+textarea{width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}
+.markrow small{grid-column:1/-1;margin:0 6px 8px;overflow-wrap:anywhere}
+.markrow small[hidden],[hidden]{display:none!important}
+.warn{color:var(--warning);font-weight:600}
+#undoBar{position:fixed;bottom:calc(94px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--hero);color:white;z-index:30;padding:8px 12px;border-radius:22px;white-space:nowrap;box-shadow:0 5px 25px #0002}
+#undoBar button{margin-left:10px;color:var(--a)}
+.entry span,.row span,.panel,dialog{overflow-wrap:anywhere}
+input,select,textarea{font-size:16px}
+#lab select,#form select{max-width:100%}
+@media(min-width:880px){.metrics b{font-size:19px}.wrap{max-width:1000px}#lab{padding:26px}}
+@media(max-width:375px){.panel,dialog{padding:14px}.metrics b{font-size:14px}.markrow{grid-template-columns:minmax(0,1fr) 68px 33px}}
+
+ html.night body[data-s]{color-scheme:dark;--bg:#101917;--surface:#192622;--ink:#f2f7f5;--soft:#bbcdc7;--line:#364c45;--a:#87dfbd;--warning:#ffcd8a}
+ html.night body[data-s="0"]{--bg:#101624;--surface:#1a2539;--a:#a5c4ff;--line:#344661;--soft:#bdcae0}
+ html.night body[data-s="1"]{--bg:#1f1613;--surface:#30241f;--a:#ffb791;--line:#563f35;--soft:#dcc4b9}
+ html.night body[data-s="2"]{--bg:#171526;--surface:#27243b;--a:#c4b8ff;--line:#474263;--soft:#cdc8e4}
+ html.night body .panel,html.night body dialog,html.night body .seg,html.night body header button,html.night body #recovery header,html.night body .guide select,html.night body #tour .stateGrid button,html.night body .paper,html.night body .guide .seg{background:var(--surface);border-color:var(--line)}
+ html.night body #tour{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--a) 10%,var(--bg)),var(--bg) 67%)}
+ html.night body nav{background:color-mix(in srgb,var(--surface) 89%,transparent);border-color:var(--line)}
+ html.night body .primary,html.night body button[aria-pressed=true],html.night body .seg button[aria-pressed=true],html.night body .four button[aria-pressed=true] small,html.night body #tour .stateGrid button[aria-pressed=true]{background:var(--a);color:var(--bg)}
+ html.night body .notice{color:#ffd49f;background:#3d301c}
+ html.night body #del{background:#462728;color:#ffc8bf}
+ html.night body #verify .danger{background:#a53434;color:white}
+ html.night body #sheet #subjectError{color:#ffc8bf}
+
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]:not(#tour){animation:rise .19s ease-out}
+ #hint:not(:empty){animation:rise .25s ease-out}
+ @keyframes rise{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html.night body .hero{background:linear-gradient(115deg,var(--hero),color-mix(in srgb,var(--hero) 83%,black))}html.night body #lab header{background:var(--surface)}
+#versionStatus{display:block;margin:6px 0}
+#versionStatus:empty{display:none}
+#modal:has(#courseSlot){width:min(94%,490px)}
+#modal form .flex{margin-top:16px}
+#lab summary,.panel summary{min-height:44px}
+#review.textOnly{display:block;width:min(100%,520px);margin:auto}
+#sheet:has(.textOnly){width:min(96%,560px)}
+#modal form>.flex{position:sticky;bottom:-1px;background:var(--surface);padding:8px 0;z-index:2}
+#modal #form:has(.termSet) #del{margin-top:0}
+#form .termChoices{position:relative;z-index:0}
+#lab label+label,.panel small+label{margin-top:12px}
+#hint{font-weight:600;color:var(--a)}
+#hint:not(:empty){display:block;padding:9px 0}
+
+.versions section{border-left:2px solid var(--line);padding:0 0 14px 15px;position:relative}.versions section:before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;background:var(--a);border-radius:50%}.versions h3{margin:4px 0;font-size:17px}.versions section small{color:var(--a);font-weight:650}.versions section p{margin:6px 0;font-size:15px}.versions section:last-child{padding-bottom:0}
+
+html{color-scheme:light}
+html.night{color-scheme:dark}
+.modeLine{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 16px}
+.modeLine label{margin:0;cursor:pointer;color:var(--ink);font-weight:550;font-size:15px}
+#nightSwitch{--progress:0;flex:none;width:102px;height:46px;position:relative;padding:0;overflow:hidden;border-radius:26px;touch-action:pan-y;user-select:none;cursor:pointer;background:transparent;transform:none;isolation:isolate}
+#nightSwitch[aria-checked=true]{--progress:1}
+#nightSwitch:focus-visible{outline-offset:4px}
+#nightSwitch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 5px #102e5326,inset 0 0 0 1px #09224412;pointer-events:none}
+#nightSwitch svg{display:block;max-width:none;pointer-events:none}
+#nightSwitch svg *{transition:transform .49s cubic-bezier(.22,.82,.22,1),opacity .38s ease,fill .42s ease}
+#nightSwitch.dragging svg *{transition:none}
+.nightSky,.stars{opacity:var(--progress)}
+.stars{transform:translateY(calc((1 - var(--progress))*9px))}
+.clouds{opacity:calc(1 - var(--progress));transform:translateY(calc(var(--progress)*12px))}
+.orb{transform:translateX(calc(var(--progress)*56px))}
+.sun{transform:scale(calc(.66 + var(--progress)*.34));fill:color-mix(in srgb,#fff4c2 calc(var(--progress)*100%),#ffcf40)}
+.eclipse{transform:translate(calc(30px - var(--progress)*23px),-5px)}
+.rays{opacity:calc(1 - var(--progress));transform:rotate(calc(var(--progress)*80deg)) scale(calc(1 - var(--progress)*.6))}
+.halo{opacity:calc(.29 - var(--progress)*.21)}
+.palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.appearance .palette button{display:flex;justify-content:center;align-items:center;gap:7px;min-height:48px;font-size:14px;padding:8px 4px;color:var(--ink);border:1.5px solid transparent}
+body .appearance .palette button[aria-pressed=true]{color:var(--a);border-color:var(--a);background:color-mix(in srgb,var(--a) 9%,var(--surface))}
+.palette span{display:flex;padding-left:4px}
+.palette i{height:14px;width:14px;border:1px solid var(--surface);border-radius:50%;margin-left:-4px}
+#modeStatus:empty{display:none}
+@media(max-width:350px){.palette button{flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){
+ .modeChange body,.modeChange :is(.panel,.seg,nav,button:not(#nightSwitch),label,small,p,b,input,select,.track,summary,.issue){transition:background-color .36s ease,color .29s ease,border-color .38s ease,transform .15s}
+}
+@media(prefers-reduced-motion:reduce){#nightSwitch svg *{transition:none!important}}
+
+.pulseHead{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;padding:0;gap:12px;min-height:50px}
+.pulseHead strong{font-size:17px;letter-spacing:-.4px}
+.pulseHead small,#pulseScope{display:block;color:var(--soft);font-size:13px;font-weight:400;margin:4px 0 0}
+.pulseHead:disabled{opacity:1;cursor:default}
+.pulseHead:active{transform:none}
+.pulseTrack{flex:none;display:block;width:68px;height:38px;border-radius:26px;background:color-mix(in srgb,var(--soft) 32%,var(--surface));padding:4px;box-shadow:inset 0 1px 3px #0001;transition:background .28s}
+.pulseTrack span{display:grid;place-items:center;background:white;border-radius:50%;width:30px;height:30px;box-shadow:0 2px 6px #0002;transition:transform .35s cubic-bezier(.24,.89,.28,1.14)}
+.pulseTrack svg{width:20px;height:20px;color:#627373}
+.pulseTrack path{opacity:0;transition:opacity .25s}
+.pulseHead[aria-checked=true] .pulseTrack{background:var(--a)}
+.pulseHead[aria-checked=true] .pulseTrack span{transform:translateX(30px)}
+.pulseHead[aria-checked=true] svg{color:var(--hero)}
+.pulseHead[aria-checked=true] path{opacity:1}
+.pulseSection{font-weight:600;margin:18px 0 9px}
+.pulsePatterns,.pulseWhen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pulseWhen{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pulseCard #pulseOptions button{font-size:14px;padding:10px 4px;line-height:1.25}
+.pulsePatterns span{display:flex;align-items:center;justify-content:center;gap:3px;height:22px;margin-bottom:4px}
+.pulsePatterns i{width:3px;background:currentColor;border-radius:5px}
+#pulseTest{color:var(--a);margin-top:14px}
+#pulseStatus:not(:empty),#impact small{display:block;margin-top:8px}
+#pulseScope{margin-top:10px}
+#impact{background:var(--bg);border-radius:16px;margin:12px 0;padding:14px;font-size:14px}
+#impact strong{font-size:16px;color:var(--a)}
+@media(prefers-reduced-motion:no-preference){#pulseOptions:not([hidden]),#impact:not([hidden]){animation:rise .23s ease-out}}
+@media(max-width:350px){.pulseCard #pulseOptions button{font-size:13px}}
+</style>
+<body><dialog id="lab"></dialog><div id="undoBar" hidden role="status">Gelöscht <button onclick="undoRemoval()">Rückgängig</button></div><dialog id="betaHelp" aria-label="Installieren und teilen"></dialog><dialog id="termManager" aria-label="Fächer nach Halbjahr"></dialog><dialog id="examPicker"></dialog><dialog id="collision"></dialog><dialog id="recovery"></dialog><div role="status" id="writeStatus" hidden></div><main id="deck"><article></article><article></article><article></article></main><nav id="nav" aria-label="Bereiche"><i id="pill"></i></nav><input id="reports" type="file" accept=".pdf,image/jpeg,image/png,image/webp" multiple style="display:none"><dialog id="sheet" aria-labelledby="sheetTitle"></dialog><dialog id="stateDialog" aria-label="Bundesland wählen"></dialog><dialog id="planner" aria-labelledby="planTitle"></dialog><dialog id="tour" aria-labelledby="lessonTitle"></dialog><dialog id="verify" aria-labelledby="verifyTitle"></dialog><dialog id="modal"></dialog><input type="file" id="file" accept=".json,application/json" style="display:none"><script>// Keep feedback preferences on this device. Earlier versions used d.haptics.
+const pulseKey='abinord.beta.haptics'
+let pulsePrefs
+function loadPulse(){
+ let config
+ try{config=JSON.parse(localStorage.getItem(pulseKey))}catch{}
+ pulsePrefs={enabled:config?config.enabled===true:d.haptics===true,pattern:[0,1,2].includes(config?.pattern)?config.pattern:1,selection:config?config.selection===true:d.haptics===true}
+}
+function supportedPulse(){return typeof navigator.vibrate==='function'}
+function pulse(kind='selection'){
+ if(!pulsePrefs?.enabled||!supportedPulse()||kind==='selection'&&!pulsePrefs.selection)return false
+ const i=pulsePrefs.pattern
+ const value=kind==='selection'?[6,12,16][i]:[12,28,[16,55,22]][i]
+ try{return navigator.vibrate(value)===true}catch{return false}
+}
+function pulsePanel(){
+ if(!pulsePrefs)loadPulse()
+ const available=supportedPulse(),on=available&&pulsePrefs.enabled
+ return `<section class="panel pulseCard">
+ <button class="pulseHead" type="button" id="pulseSwitch" role="switch" aria-label="Haptisches Feedback" aria-checked="${on}" aria-controls="pulseOptions" aria-describedby="pulseInfo" ${available?'':'disabled'} onclick="setPulse('enabled',!pulsePrefs.enabled)">
+ <span><strong>Haptisches Feedback</strong><small id="pulseInfo">${available?(on?'Ein':'Aus'):'In diesem Browser nicht verfügbar'}</small></span>
+ <span class="pulseTrack" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M5 8v8m14-8v8M2 10v4m20-4v4"/></svg></span></span></button>
+ ${available?'':'<p>Du bekommst beim Speichern eine sichtbare Bestätigung.</p>'}
+ <div id="pulseOptions" ${on?'':'hidden'}>
+ <div class="pulseSection">Vibrationsmuster</div>
+ <div class="pulsePatterns" role="group" aria-label="Vibrationsmuster">${['Kurz','Länger','Doppelt'].map((name,i)=>`<button type="button" onclick="setPulse('pattern',${i})" aria-pressed="${pulsePrefs.pattern===i}"><span aria-hidden="true">${[[5,13,5],[5,11,18,11,5],[5,14,5,2,5,14,5]][i].map(h=>'<i style="height:'+h+'px"></i>').join('')}</span>${name}</button>`).join('')}</div>
+ <div class="pulseSection">Wann soll es vibrieren?</div>
+ <div class="pulseWhen" role="group" aria-label="Anlässe">${['Nur beim Speichern','Auch bei Auswahl'].map((v,i)=>`<button type="button" onclick="setPulse('selection',${!!i})" aria-pressed="${pulsePrefs.selection===!!i}">${v}</button>`).join('')}</div>
+ <small id="pulseScope"></small>
+ <button type="button" class="full" id="pulseTest" onclick="tryPulse()">Vibration testen</button>
+ </div><small id="pulseStatus" role="status"></small></section><br>`
+}
+function refreshPulse(){
+ const b=$('pulseSwitch')
+ if(!b||!supportedPulse())return
+ const {enabled,pattern,selection}=pulsePrefs
+ b.setAttribute('aria-checked',enabled)
+ $('pulseInfo').textContent=enabled?'Ein':'Aus'
+ $('pulseOptions').hidden=!enabled
+ document.querySelectorAll('.pulsePatterns button').forEach((el,i)=>el.setAttribute('aria-pressed',i===pattern))
+ document.querySelectorAll('.pulseWhen button').forEach((el,i)=>el.setAttribute('aria-pressed',!!i===selection))
+ $('pulseScope').textContent=selection?'Neue Noten, Punktewahl, Notenart, Halbjahr und Darstellung.':'Nur wenn eine neue Note erfolgreich gespeichert wurde.'
+ $('pulseStatus').textContent=''
+}
+function tryPulse(){
+ const ok=pulse('test')
+ $('pulseStatus').textContent=ok?'Nichts gespürt? Prüfe die Vibrationseinstellungen deines Geräts.':'Der Browser hat die Vibration nicht zugelassen.'
+}
+function setPulse(key,value){
+ if(!supportedPulse())return
+ pulsePrefs[key]=value
+ refreshPulse()
+ if(!pulsePrefs.enabled){try{navigator.vibrate(0)}catch{}}
+ else if(key!=='selection'||value){
+ if(!pulse(key==='selection'?'selection':'test'))$('pulseStatus').textContent='Der Browser hat die Vibration nicht zugelassen.'
+ }
+ try{localStorage.setItem(pulseKey,JSON.stringify(pulsePrefs))}catch{$('pulseStatus').textContent='Die Auswahl gilt nur für diese Sitzung.'}
+}
+window.addEventListener('storage',e=>{if(e.key===pulseKey||e.key===null){loadPulse();refreshPulse()}})
+function showImpact(){
+ const box=$('impact'),r=d.rows[detail],wt=$('wt')
+ if(!box)return
+ box.hidden=true
+ if(score===null||!r||!wt||kind!==5&&!wt.checkValidity())return
+ const active=d.demo&&signature(d)===signature(sample())?{...r,m:[[],[],[],[]]}:r
+ const old=pt(active),draft={...active,m:active.m.slice()}
+ draft.m[d.t]=[...active.m[d.t],{p:score,k:kind,w:kind===5?1:+wt.value}]
+ const next=pt(draft),cert=active.m[d.t].some(n=>n.k===5)
+ let label=kind===5?'Zeugniswert':'Fachschnitt'
+ let note=kind===5?'Der neue Zeugniswert zählt für die Prognose.':cert?'Die Zeugnisnote bleibt bei '+fmt(old)+' Punkten.':'Vorschau für '+terms[d.t]+' · noch nicht gespeichert'
+ const separate=kind!==5&&cert
+ const from=separate?individual(active):old,to=separate?individual(draft):next
+ box.innerHTML='<div class="flex spread"><b>'+(separate?'Einzelnoten':label)+'</b><strong>'+(from==null?'':fmt(from)+' → ')+fmt(to)+' P.</strong></div><small>'+note+'</small>'
+ box.hidden=false
+}
+// Display preference belongs to this device, independently of school records.
+const modeKey='abinord.beta.appearance'
+let night=false
+try{night=localStorage.getItem(modeKey)==='dark'}catch{}
+document.documentElement.classList.toggle('night',night)
+
+function appearance(){
+ const rays=Array.from({length:8},(_,i)=>'<path d="M0 -12v-2.6" transform="rotate('+45*i+')"/>').join('')
+ const palettes=[['#143e90','#4381ff','#bbddff'],['#743820','#c27a4d','#ffe1b4'],['#382451','#8a78df','#ded2ff'],['#104d43','#59bc8e','#c9ffb9']]
+ return `<section class="panel appearance"><h2>Darstellung</h2>
+ <div class="modeLine"><label for="nightSwitch">Dunkelmodus</label>
+ <button id="nightSwitch" role="switch" type="button" aria-label="Dunkelmodus" aria-checked="${night}" onclick="modeTap(event)" onpointerdown="modeStart(event)" onkeydown="modeKeys(event)">
+ <svg width="102" height="46" viewBox="0 0 102 46" aria-hidden="true">
+ <defs>
+ <linearGradient id="skyDay" x2="0" y2="1"><stop stop-color="#6fb7ed"/><stop offset="1" stop-color="#c5eafb"/></linearGradient>
+ <linearGradient id="skyNight" x2="1" y2="1"><stop stop-color="#161c44"/><stop offset="1" stop-color="#455589"/></linearGradient>
+ <mask id="lunarMask" maskUnits="userSpaceOnUse" x="-18" y="-18" width="36" height="36"><circle r="14" fill="white"/><circle class="eclipse" r="13" fill="black"/></mask>
+ </defs>
+ <rect width="102" height="46" rx="23" fill="url(#skyDay)"/>
+ <rect class="nightSky" width="102" height="46" rx="23" fill="url(#skyNight)"/>
+ <g class="stars" fill="#fff"><path d="M25 8l1.2 4.1L30 13l-3.8 1.1L25 18l-1.1-3.9L20 13l3.9-.9zM48 20l.9 3.1L52 24l-3.1.9L48 28l-.9-3.1L44 24l3.1-.9z"/><circle cx="15" cy="27" r="1.3"/><circle cx="39" cy="33" r="1.5"/><circle cx="39" cy="10" r="1"/><circle cx="61" cy="15" r="1.1"/></g>
+ <g class="clouds" fill="white"><path opacity=".6" d="M42 20a5 5 0 0 1 5-5 7 7 0 0 1 14 0 5 5 0 0 1 5 5Z"/><path d="M57 35a7 7 0 0 1 8-7 10 10 0 0 1 19 0 7 7 0 0 1 8 7Z"/></g>
+ <g transform="translate(23 23)"><g class="orb"><circle class="halo" r="19" fill="#fff" opacity=".27"/><g class="rays" stroke="#fff9cd" stroke-linecap="round" stroke-width="2">${rays}</g><g mask="url(#lunarMask)"><circle class="sun" r="13.8"/></g></g></g>
+ </svg></button></div>
+ <div class="palette" role="group" aria-label="Farbschema">${themes.map((t,i)=>`<button type="button" aria-pressed="${d.s===i}" onclick="pickPalette(${i})"><span aria-hidden="true">${palettes[i].map(c=>'<i style="background:'+c+'"></i>').join('')}</span>${t}</button>`).join('')}</div>
+ <small id="modeStatus" role="status"></small></section><br>`
+}
+function themeChrome(){
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg').trim()
+}
+let fadeTimer
+function fadeColors(){
+ const el=document.documentElement
+ el.classList.add('modeChange')
+ clearTimeout(fadeTimer)
+ fadeTimer=setTimeout(()=>el.classList.remove('modeChange'),540)
+}
+function pickPalette(i){
+ if(i===d.s)return
+ fadeColors()
+ pulse();d.s=i
+ document.body.dataset.s=i
+ document.querySelectorAll('.palette button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ themeChrome()
+ saveState()
+}
+function applyMode(value,persist=true){
+ const btn=$('nightSwitch')
+ fadeColors()
+ night=value
+ document.documentElement.classList.toggle('night',night)
+ if(btn){btn.setAttribute('aria-checked',night);btn.style.removeProperty('--progress');btn.classList.remove('dragging')}
+ themeChrome()
+ if(!persist)return
+ pulse()
+ try{localStorage.setItem(modeKey,night?'dark':'light');$('modeStatus').textContent=''}
+ catch{$('modeStatus').textContent='Nur für diese Sitzung aktiv. Gerätespeicher ist gesperrt.'}
+}
+window.addEventListener('storage',e=>{if(e.key===modeKey||e.key===null)applyMode(e.newValue==='dark',false)})
+function modeKeys(e){
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+ e.preventDefault();applyMode(['ArrowRight','End'].includes(e.key))
+}
+function modeTap(e){
+ const b=e.currentTarget
+ if(e.detail&&b.ignoreTap){b.ignoreTap=false;return}
+ applyMode(!night)
+}
+function modeStart(e){
+ if(!e.isPrimary||e.button!==0)return
+ const b=e.currentTarget,id=e.pointerId,start=e.clientX
+ let moved=false,fraction=Number(night)
+ b.ignoreTap=false
+ b.setPointerCapture(id)
+ b.onpointermove=ev=>{
+  if(ev.pointerId!==id)return
+  const dx=ev.clientX-start
+  if(!moved&&Math.abs(dx)<5)return
+  moved=true
+  fraction=Math.max(0,Math.min(1,Number(night)+dx/56))
+  b.classList.add('dragging');b.style.setProperty('--progress',fraction)
+ }
+ function end(ev){
+  if(ev.pointerId!==id)return
+  b.onpointermove=b.onpointerup=b.onpointercancel=b.onlostpointercapture=null
+  if(moved){b.ignoreTap=true;const ok=ev.type==='pointerup';applyMode(ok?fraction>=.5:night,ok)}
+ }
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=end
+}
 
 
 
 
+
+function extraValid(x){
+ return (x.goal==null||Number.isInteger(x.goal)&&x.goal>=10&&x.goal<=40)&&(x.year==null||Number.isInteger(x.year)&&x.year>=2026&&x.year<=2032)&&x.rows.every(r=>
+ (r.split==null||Number.isInteger(r.split)&&r.split>=0&&r.split<=100)&&r.m.flat().every(n=>
+ (n.memo==null||typeof n.memo==='string'&&n.memo.length<=140)&&(n.date==null||typeof n.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(n.date))))
+}
+function weighted(a){return a.length?sum(a.map(n=>n.p*n.w))/sum(a.map(n=>n.w)):null}
+function individual(r,t=d.t){
+ let a=r.m[t].filter(n=>n.k!==5),written=a.filter(n=>n.k===0),other=a.filter(n=>n.k!==0)
+ return r.split!=null&&written.length&&other.length?(weighted(written)*r.split+weighted(other)*(100-r.split))/100:weighted(a)
+}
+function noteFields(n){
+ return '<details '+(n?.memo||n?.date?'open':'')+'><summary>Datum & Notiz</summary><label>Datum<input type="date" id="whenGrade" value="'+esc(n?.date||'')+'"></label><label>Notiz<input id="memoGrade" maxlength="140" placeholder="z. B. Gedichtanalyse" value="'+esc(n?.memo||'')+'"></label></details>'
+}
+function readFields(){
+ let memo=$('memoGrade').value.trim(),date=$('whenGrade').value
+ return {...(memo?{memo}:{}),...(date?{date}:{})}
+}
+function courseName(r){
+ let j=r.plan?.exam
+ return j&&d.abi?'P'+j+' · '+(examLabel(d.abi.code,j-1)||examForm(d.abi.code,j-1,r.plan)):'Kursart & Prüfung'
+}
+function courseFields(r){
+ const a=d.abi
+ let opts=a?Array.from({length:a.n},(_,i)=>{
+ const other=d.rows.find(x=>x!==r&&x.plan?.exam===i+1)
+ return '<option value="'+(i+1)+'" '+(r.plan?.exam===i+1?'selected':'')+(other?' disabled':'')+'>P'+(i+1)+' · '+(examLabel(a.code,i)||formats[a.code][i][0])+(other?' – '+esc(other.name):'')+'</option>'
+ }).join(''):''
+ return (a?'<label>Leistungsfach, Profilfach oder Prüfung<select id="courseSlot"><option value="0">Kein Prüfungsfach</option>'+opts+'</select></label><details><summary>Regeln für '+regions[a.code][0]+'</summary><small>'+guidance[a.code]+'</small></details>':'<p>Wähle für deine Kursart zuerst dein Bundesland in den Einstellungen.</p>')+
+ '<details><summary>Gewichtung · '+(r.split==null?'Einzelnoten':r.split+' % Klausuren')+'</summary><label>Anteil der Klausuren in %<input type="number" min="0" max="100" step="1" id="shareWritten" placeholder="Nur Einzelgewichte" value="'+(r.split??'')+'"></label><small>Rest für mündliche und sonstige Leistungen. Bei nur einer Gruppe zählt diese allein. Zeugnisnoten haben Vorrang.</small></details>'
+}
+function saveCourse(r){
+ const j=Number($('courseSlot')?.value||0),fraction=$('shareWritten').value
+ if(j&&family({name:$('name').value,category:$('category').value})==='special'&&!formats[d.abi.code][j-1].includes(bll)){alert('Dieser Platz erlaubt keine besondere Lernleistung.');return false}
+ if(fraction==='')delete r.split;else r.split=+fraction
+ let p=role(r)
+ if(j!==p.exam){
+ p.exam=j;p.double=false;delete p.form
+ if(j&&$('category').value==='special')p.mask=0
+ if(d.abi)syncWeights()
+ }
+ return true
+}
+function manageCourses(){
+ openLab('Meine Fächer',btn('+ Fächer hinzufügen',"$('lab').close();subjects(true)",'full')+d.rows.map((r,i)=>'<div class="courseRow">'+btn(esc(r.name)+'<small>'+courseName(r)+'</small>',"$('lab').close();detail="+i+";add("+i+")",'bare')+'<button aria-label="Nach oben" '+(i?'':'disabled')+' onclick="moveCourse('+i+',-1)">↑</button><button aria-label="Nach unten" '+(i<d.rows.length-1?'':'disabled')+' onclick="moveCourse('+i+',1)">↓</button></div>').join(''))
+}
+function moveCourse(i,dir){
+ const current=d.rows[detail],scroll=$('lab').scrollTop
+ d.rows.splice(i+dir,0,d.rows.splice(i,1)[0]);detail=d.rows.indexOf(current);save();manageCourses();$('lab').scrollTop=scroll
+}
+function openLab(title,html){
+ const box=$('lab')
+ box.innerHTML='<header><h2>'+esc(title)+'</h2>'+btn('Fertig',"$('lab').close()",'bare')+'</header>'+html
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+}
+function preferences(){
+ let years=Array.from({length:7},(_,i)=>2026+i)
+ return '<label>Abiturjahr<select id="abiYear" onchange="d.year=+this.value;save()">'+options(years.map(String),(d.year||2027)-2026).replace(/value="(\d+)"/g,(_,i)=>'value="'+years[i]+'"')+'</select></label><small>Regelmodell 2027 · Für andere Jahrgänge nur Orientierung.</small><label>Wunschnote<select id="abiGoal" onchange="d.goal=+this.value||null;save()"><option value="">Kein Ziel</option>'+Array.from({length:31},(_,i)=>'<option value="'+(i+10)+'" '+(d.goal===i+10?'selected':'')+'>'+decimal((i+10)/10)+'</option>').join('')+'</select></label>'
+}
+function setupProfile(){
+ openLab('Dein Abi',preferences()+group(terms,d.t,'setupTerm')+'<p>Wähle dein aktuelles Halbjahr und lege deine Fächer an. Kursart und Prüfung kannst du danach unter „Meine Fächer“ ändern.</p>'+btn('Meine Fächer auswählen',"$('lab').close();subjects(true)",'primary full'))
+}
+function setupTerm(i){termTo(i);setupProfile()}
+function decimal(v){return v.toFixed(1).replace('.',',')}
+function feedback(){
+ return '<section class="panel"><h2>AbiNord mitgestalten</h2><p>GitHub-Beiträge sind öffentlich. Verwende erfundene Beispiele ohne Zeugnisse oder Namen.</p>'+['Fehler melden','Berechnung prüfen','Idee vorschlagen'].map((t,i)=>'<a class="issue" rel="noopener noreferrer" target="_blank" href="https://github.com/Noobpsy/AbiNord/issues/new?title='+encodeURIComponent(t+' · Beta 0.2.2'+(i===1&&d.abi?' · '+d.abi.code:''))+'&amp;body='+encodeURIComponent(i===2?'Meine Idee und ihr Nutzen':'Schritte zum Nachstellen\n\nErwartet\n\nBeobachtet\n\nGerät und Browser')+'">'+t+' ↗</a>').join('')+'</section>'
+}
+let undoData,undoTimer
+function offerUndo(before){
+ undoData={before,after:JSON.stringify(d)}
+ clearTimeout(undoTimer);$('undoBar').hidden=false
+ undoTimer=setTimeout(()=>{$('undoBar').hidden=true;undoData=null},12000)
+}
+function undoRemoval(){
+ $('undoBar').hidden=true
+ if(!undoData||!sameWork(undoData.after,JSON.stringify(d)))return recover()
+ const old=checked(undoData.before);old.s=d.s;old.t=d.t;d=old;detail=-1;score=null;save('Vor Rückgängig');undoData=null
+}
+
+function cutoff(goal){
+ for(let p=300;p<=900;p++)if(abiNote(p)<=goal/10)return p
+}
+function targetInfo(a){
+ if(!d.goal)return ''
+ const min=cutoff(d.goal),gap=min-a.total,open=a.exams.filter(r=>r?.finalPoints==null).length
+ const fixed=sum(a.exams.map(r=>r?.finalPoints??0))
+ const remaining=Math.ceil(Math.max(100,min-a.p1)*d.abi.n/20)-fixed
+ let text='Trage Noten für eine Schätzung ein.'
+ if(a.total!=null){
+ text=(gap>0?gap+' Punkte fehlen in der Prognose.':'Punktziel rechnerisch erreicht.')+' '
+ if(open)text+=remaining>open*15||a.p1<200?'Mit unverändertem Block I rechnerisch nicht erreichbar.':'Bei '+a.p1+' Kurspunkten brauchst du in '+open+' offenen Prüfungen zusammen mindestens '+Math.max(0,remaining)+' Rohpunkte (Ø '+fmt(Math.max(0,remaining)/open)+').'
+ else text+='Alle Prüfungsergebnisse liegen vor.'
+ }
+ return '<div class="goal"><b>Ziel '+decimal(d.goal/10)+' · ab '+min+' Punkten</b><progress value="'+Math.min(a.total||0,min)+'" max="'+min+'"></progress><small>'+text+' Weitere Bestehensregeln gelten.</small></div>'
+}
+function insightCard(){
+ if(!d.rows.length)return ''
+ return '<section class="panel"><div class="flex spread"><h2>Dein Verlauf</h2>'+btn('Analysieren','analysisView()','bare')+'</div><div class="metrics">'+terms.map((t,i)=>btn(t+'<b>'+fmt(avg(i))+'</b>','termTo('+i+')',i===d.t?'primary':'')).join('')+'</div>'+btn('Was wäre, wenn …','simulate()','full')+'</section>'
+}
+function analysisView(){
+ const active=d.rows.filter(r=>enrolled(r)),grades=active.map(r=>pt(r)).filter(v=>v!=null)
+ const pairs=active.map(r=>[0,1].map(k=>weighted(r.m[d.t].filter(n=>n.k===k)))).filter(pair=>pair.every(v=>v!=null))
+ const all=d.rows.flatMap(r=>terms.map((_,t)=>pt(r,t))).filter(v=>v!=null)
+ const termCount=terms.filter((_,t)=>d.rows.some(r=>enrolled(r,t))&&d.rows.filter(r=>enrolled(r,t)).every(r=>r.m[t].some(n=>n.k===5))).length
+ const analysis=pairs.length?'In '+pairs.length+' Fächern mit beiden Notenarten liegt dein Schnitt für Klausuren bei '+fmt(mean(pairs.map(p=>p[0])))+' und mündlich bei '+fmt(mean(pairs.map(p=>p[1])))+' Punkten.':'Trage im selben Fach Klausuren und mündliche Noten ein, um sie zu vergleichen.'
+ openLab('Dein Verlauf','<p>Ø '+fmt(mean(all))+' über alle bewerteten Fachhalbjahre, einfach gezählt. '+termCount+' von 4 Halbjahren vollständig mit Zeugnisnoten.</p><h3>'+terms[d.t]+' · '+grades.filter(v=>v<5).length+' unter 5 Punkten</h3><p>'+analysis+'</p><label>Fach<select id="trendSubject" onchange="drawTrend()">'+options(d.rows.map(r=>r.name),Math.max(0,detail))+'</select></label><div id="trend"></div>')
+ drawTrend()
+}
+function drawTrend(){
+ let i=+$('trendSubject').value,r=d.rows[i]
+ $('trend').innerHTML=terms.map((t,k)=>'<button class="trendBar" '+(!enrolled(r,k)?'disabled':'')+' onclick="$(\'lab\').close();choose('+i+','+k+')">'+t+bar(pt(r,k)??0)+'<b>'+fmt(pt(r,k))+'</b></button>').join('')+'<small>Tippe auf ein Halbjahr, um die Noten zu öffnen.</small>'
+}
+function simulate(){
+ const choices=d.rows.map((r,i)=>enrolled(r)?'<option value="'+i+'" '+(detail===i?'selected':'')+'>'+esc(r.name)+'</option>':'').join('')
+ const exams=d.abi?calc().exams.map((r,j)=>r&&r.finalPoints==null?'<option value="e'+r.i+'">P'+(j+1)+' · '+esc(r.name)+'</option>':'').join(''):''
+ openLab('Was wäre, wenn …','<p>Nur zum Ausprobieren · '+terms[d.t]+'. Es wird nichts gespeichert.</p>'+(choices||exams?'<label>Fach oder offene Prüfung<select id="simCourse" onchange="updateSimulation()">'+(choices?'<optgroup label="Unterricht">'+choices+'</optgroup>':'')+(exams?'<optgroup label="Abi-Prüfungen">'+exams+'</optgroup>':'')+'</select></label><label id="simTypeLabel">Art<select id="simType" onchange="updateSimulation()">'+options(types,0)+'</select></label><label>Punkte <b id="simNumber"></b><input type="range" min="0" max="15" value="12" oninput="updateSimulation()" id="simValue"></label><div id="effect" aria-live="polite"></div>':'In diesem Halbjahr ist kein Fach aktiv.'))
+ if($('simValue'))updateSimulation()
+}
+function updateSimulation(){
+ const id=$('simCourse').value,exam=id.startsWith('e'),i=+id.replace('e',''),p=+$('simValue').value,k=+$('simType').value
+ $('simNumber').textContent=p;$('simTypeLabel').hidden=exam
+ const copy=structuredClone(d),r=copy.rows[i],t=d.t
+ if(exam)r.finalPoints=p
+ else r.m[t].push({k,p,w:1})
+ const line=(name,before,after)=>'<p class="flex spread">'+name+'<b>'+before+' → '+after+'</b></p>'
+ let html=exam?'':line('Fach',fmt(pt(d.rows[i])),fmt(pt(r)))+line('Halbjahr',fmt(avg(t)),fmt(mean(copy.rows.map(s=>pt(s,t)).filter(x=>x!=null))))
+ if(d.abi){
+  const a=calc(d),b=calc(copy)
+  html+=line('Gesamtpunkte',a.total??'–',b.total??'–')+line('Prognose',a.grade?decimal(a.grade):'–',b.grade?decimal(b.grade):'–')+(b.issues.length?'<p>'+esc(b.issues[0])+'</p>':'')
+ }
+ $('effect').innerHTML=html+'<small>'+(exam?'Ersetzt die Erwartung nur in dieser Vorschau.':k!==5&&r.m[t].some(n=>n.k===5)?'Eine Zeugnisnote hat bereits Vorrang.':'Neue Note mit Gewicht 1. Offene Halbjahre werden neu geschätzt.')+'</small>'
+}
+
+function reminder(){
+ if(d.demo||!d.rows.some(r=>r.m.flat().length))return ''
+ try{if(Date.now()-Number(localStorage.getItem(key+'.export'))<14*86400000)return ''}catch{}
+ return '<p>Denke an eine externe Sicherung, besonders vor einem Gerätewechsel.</p>'+btn('Backup sichern','backup()','full')
+}
+function backupNow(){
+ exportState(JSON.stringify(d),'AbiNord-'+new Date().toISOString().slice(0,10)+'.json')
+ try{localStorage.setItem(key+'.export',Date.now())}catch{}
+}
+async function checkUpdate(){
+ const status=$('versionStatus')
+ try{
+ if(!navigator.onLine)throw Error()
+ const reg=await navigator.serviceWorker.getRegistration()
+ if(!reg)throw Error()
+ status.textContent='Suche nach neuer Version …'
+ await reg.update()
+ let w=reg.installing
+ if(w)await new Promise(resolve=>{w.addEventListener('statechange',()=>{if(['installed','activated','redundant'].includes(w.state))resolve()});setTimeout(resolve,7000)})
+ if(reg.waiting)return offerUpdate(reg)
+ status.textContent='Keine wartende Aktualisierung.'
+ }catch{status.textContent='Updateprüfung nur online in der installierbaren Webversion möglich.'}
+}
+function offerUpdate(reg){
+ const status=$('versionStatus')
+ if(!status||!reg.waiting)return
+ status.innerHTML='Neue Version verfügbar. Beende offene Eingaben. '+btn('Jetzt aktualisieren','applyUpdate()','full')
+}
+async function applyUpdate(){
+ const reg=await navigator.serviceWorker.getRegistration()
+ if(!reg?.waiting)return checkUpdate()
+ if(blocked||conflicted||pendingWrites||score!=null||$('memoGrade')?.value||$('whenGrade')?.value||document.querySelector('dialog[open]'))return alert('Bitte erst Eingaben abschließen und Daten sichern.')
+ navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true})
+ reg.waiting.postMessage('activate')
+}
+function planSuggestions(){
+ const a=calc(),copy=structuredClone(d),changes=[]
+ for(let r of a.rows){
+ if(r.exam||r.high||!r.mask||r.mask===15||['sem','special','newfs'].includes(family(r)))continue
+ const known=r.known.map((v,t)=>({v,t})).filter(c=>c.v!=null)
+ const selected=known.filter(c=>r.mask&(1<<c.t)).sort((a,b)=>a.v-b.v)
+ const unused=known.filter(c=>!(r.mask&(1<<c.t))).sort((a,b)=>b.v-a.v)
+ for(let j=0;j<Math.min(selected.length,unused.length);j++){
+ let x=selected[j],y=unused[j]
+ if(y.v<=x.v)break
+ copy.rows[r.i].plan.mask^=(1<<x.t)|(1<<y.t)
+ changes.push(esc(r.name)+' · '+terms[x.t]+' ('+fmt(x.v)+') → '+terms[y.t]+' ('+fmt(y.v)+')')
+ }
+ }
+ const next=calc(copy)
+ const allow=changes.length&&!next.issues.some(v=>!a.issues.includes(v))
+ openLab('Kursvergleich','<p>Vergleicht benotete Halbjahre im selben Fach. Prüfungsfächer und Doppelwertungen bleiben unverändert. Prüfe zeitliche Einbringungspflichten vor der Übernahme.</p>'+(changes.length?'<h3>Block I · '+a.p1+' → '+next.p1+'</h3><ul>'+changes.map(s=>'<li>'+s+'</li>').join('')+'</ul>':'<p>Kein höherer Wert zum Tauschen gefunden. Prüfe zuerst deine Kursauswahl.</p>')+(allow?'<button id="takePlan" class="primary full">Auswahl übernehmen</button>':''))
+ if(allow)$('takePlan').onclick=()=>{d=copy;$('lab').close();saveState('Vor Kursvergleich');drawPlan()}
+}
+function checkExtra({code,rows,cells,count,issues,notes,high,exams,min}){
+ if(code==='BE'&&count===32&&high.length===2&&cells.filter(c=>c.r.high).length===8){
+ const lk=sum(cells.filter(c=>c.r.high).map(c=>c.v*2)),gk=sum(cells.filter(c=>!c.r.high).map(c=>c.v))
+ if(lk<80)issues.push('Leistungskurse unter 80 Punkten in doppelter Wertung.')
+ if(gk<120)issues.push('Grundkurse unter 120 Punkten.')
+ }
+ if(code==='BB'&&count>=min&&rows.some(r=>family(r)==='newfs'&&cells.filter(c=>c.r===r).length<2))notes.push('Zwei Halbjahre der neu begonnenen Fremdsprache prüfen.')
+ if(code==='MV'&&count>=min&&exams.some(r=>r&&r.mask!==15))issues.push('Alle Halbjahre der fünf Prüfungsfächer einbringen.')
+ if(code==='SN'&&count>=min&&rows.some(r=>r.average!=null&&!r.mask))notes.push('Mindestens ein Halbjahresergebnis je belegtem Fach prüfen.')
+ if(code==='ST'&&count>=min&&rows.reduce((n,r)=>n+r.values.filter(v=>v!=null).length,0)<count+2)notes.push('Prüfe, ob mindestens zwei weitere Halbjahresleistungen vorliegen.')
+}
+function validatePage(){
+ if(!$('marks'))return true
+ for(const row of $('marks').children){let field=row.children[1];if(!field.checkValidity()){field.reportValidity();return false}}
+ return true
+}
 
 const categories={auto:'Automatisch erkennen',de:'Deutsch',ma:'Mathematik',fs:'Fortgeführte Fremdsprache',newfs:'Neu begonnene Fremdsprache',art:'Kunst, Musik oder Theater',lang:'Weiteres Fach im Aufgabenfeld I',hist:'Geschichte',soc:'Gesellschaftswissenschaften',geo:'Geographie oder WiPo',rel:'Religion oder Philosophie',nat:'Biologie, Chemie oder Physik',it:'Informatik',tech:'Weiteres Fach im Aufgabenfeld III',sport:'Sport',sem:'Profilseminar / Ersatzfach',special:'Besondere Lernleistung'}
 const guidance={
@@ -480,16 +971,16 @@ function setRegion(code){
  }
 function tutorRegion(code){if(d.abi&&d.abi.code!==code)return confirmAction('Bundesland wechseln?','Die Prüfungsplanung und Prüfungsergebnisse werden zurückgesetzt. Die Halbjahresnoten bleiben erhalten.','Wechseln',()=>{changeRegion(code);lesson(0)});changeRegion(code);lesson(0)}
 function stateSettings(){
- return '<section class="panel"><h2>Mein Abitur</h2><p>Gymnasiale Oberstufe · Abitur 2027</p>'+btn((d.abi?regions[d.abi.code][0]:'Bundesland wählen')+'  ›','statesDialog()','subjectChoice')+(d.abi?examLink()+btn('Prognose einstellen','planner()','full'):'')+'</section><br>'
+ return '<section class="panel"><h2>Bundesland & Prüfungen</h2><p>Gymnasiale Oberstufe · Regelmodell 2027</p>'+btn((d.abi?regions[d.abi.code][0]:'Bundesland wählen')+'  ›','statesDialog()','subjectChoice')+(d.abi?examLink()+btn('Prognose einstellen','planner()','full'):'')+'</section><br>'
 }
 function abiNote(total){return total<300?null:Math.max(10,Math.floor((1020-total)/18))/10}
 function reportValue(r,t){
  if(!enrolled(r,t))return null;const records=r.m[t].filter(n=>n.k===5)
  return records.length?records.at(-1).p:individual(r,t)
 }
-function calc(){
- const {code,n,project,optional}=d.abi,[title,min,max,ns,doubles,limit,lkLimit,info]=regions[code]
- const rows=d.rows.map((r,i)=>{
+function calc(model=d){
+ const {code,n,project,optional}=model.abi,[title,min,max,ns,doubles,limit,lkLimit,info]=regions[code]
+ const rows=model.rows.map((r,i)=>{
  let known=terms.map((_,t)=>reportValue(r,t)),average=mean(known.filter(x=>x!=null))
  return {...role(r),mask:role(r).mask&(r.attend??15),name:r.name,category:r.category,finalPoints:r.finalPoints,i,known,average,values:known.map((v,t)=>enrolled(r,t)?v??average:null)}
  })
@@ -560,7 +1051,7 @@ function calc(){
 
 
 
- checkRules({code,n,rows,exams,cells,issues,notes,high,need,predictions,count,low,min,max});
+ checkExtra({code,rows,cells,count,issues,notes,high,exams,min});checkRules({code,n,rows,exams,cells,issues,notes,high,need,predictions,count,low,min,max});
  return {title,info,min,max,ns,rows,cells,count,est,high,need,p1,p2,level,total,predictions,exams,low,issues,notes,grade:total==null||issues.length?null:abiNote(total)}
 }
 
@@ -568,7 +1059,7 @@ function calc(){
 const $=id=>document.getElementById(id),terms=['Q1.1','Q1.2','Q2.1','Q2.2'],themes=['Nordlicht','Edition','Orbit','Salbei'],colors=['#4381ff','#bb6747','#aba0ff','#59bc8e'],pages=['Übersicht','Fächer','Verlauf','Daten'],types=['Klausur','Mündlich','Test','Referat','Sonstiges','Zeugnis'],key='abinord.beta.local.2';
 function sample(){return {s:3,t:2,demo:true,rows:['Biologie','Deutsch','Mathematik','Englisch','Geschichte','Sport','Chemie','Musik','Geographie'].map((name,i)=>({name,m:terms.map((_,t)=>t===3?[]:t===2?[{p:[13,11,9,12,10,14,9,11,10][i],w:2,k:0},{p:[12,10,11,11,12,13,10,12,9][i],w:1,k:1}]:[{p:[10,9,7,10,9,12,9,11,8][i]+t,w:1,k:5}])}))}}
 let d={s:3,t:0,demo:false,rows:[]},page=0,detail=-1,blocked=false;
-function valid(x){return x&&Number.isInteger(x.s)&&themes[x.s]&&Number.isInteger(x.t)&&terms[x.t]&&typeof x.demo==='boolean'&&Array.isArray(x.rows)&&x.rows.length<=80&&x.rows.every(r=>(r.attend===undefined||Number.isInteger(r.attend)&&r.attend>=0&&r.attend<=15)&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=60&&Array.isArray(r.m)&&r.m.length===4&&r.m.every(a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n.p)&&n.p>=0&&n.p<=15&&Number.isFinite(n.w)&&n.w>=.1&&n.w<=10&&Number.isInteger(n.k)&&types[n.k])))&&validPlan(x)&&uniqueData(x)}
+function valid(x){return x&&Number.isInteger(x.s)&&themes[x.s]&&Number.isInteger(x.t)&&terms[x.t]&&typeof x.demo==='boolean'&&Array.isArray(x.rows)&&x.rows.length<=80&&x.rows.every(r=>(r.attend===undefined||Number.isInteger(r.attend)&&r.attend>=0&&r.attend<=15)&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=60&&Array.isArray(r.m)&&r.m.length===4&&r.m.every(a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n.p)&&n.p>=0&&n.p<=15&&Number.isFinite(n.w)&&n.w>=.1&&n.w<=10&&Number.isInteger(n.k)&&types[n.k])))&&extraValid(x)&&validPlan(x)&&uniqueData(x)}
 const legacyKey='abinord.beta.studio.1',historyKey=key+'.history.',draftKey=key+'.draft.',tabId=Date.now().toString(36)+Math.random().toString(36).slice(2)
 let baseRaw=null,baseline=null,conflicted=false,writeQueue=Promise.resolve(),pendingWrites=0,broken=false
 function signature(x){return JSON.stringify(x.rows.map(r=>[r.name,r.m]))}
@@ -684,7 +1175,7 @@ function sameWork(a,b){
  const clean=raw=>{let x=JSON.parse(raw);delete x.s;delete x.t;for(let r of x.rows)if(r.plan&&!r.plan.exam&&!r.plan.double&&r.plan.mask===15&&r.plan.expect==null)delete r.plan;return JSON.stringify(x)}
  return clean(a)===clean(b)
 }
-function saveState(why='Vor Änderung'){
+function saveState(why='Vor Änderung',onCommit){
  if(blocked||conflicted)return
  if(!valid(d)){blocked=true;statusNote('Ungültiger Stand. Bitte Backup sichern.');return}
  const snapshot=JSON.stringify(d),localDraft=draftKey+tabId
@@ -712,6 +1203,7 @@ function saveState(why='Vor Änderung'){
  if(localStorage.getItem(key)!==latest){conflicted=true;notifyConflict();return}
  localStorage.setItem(key,raw);baseRaw=baseline=raw
  if(pendingWrites===1)localStorage.removeItem(localDraft)
+ if(onCommit)queueMicrotask(onCommit)
  }
  const failed=()=>{blocked=true;statusNote('Speichern fehlgeschlagen. Jetzt ein Backup sichern.');if(conflicted)notifyConflict()}
  const finish=()=>{pendingWrites--;if(!pendingWrites&&!blocked&&!conflicted)statusNote('')}
@@ -721,7 +1213,7 @@ function saveState(why='Vor Änderung'){
 window.addEventListener('beforeunload',event=>{if(pendingWrites||blocked&&!broken){event.preventDefault();event.returnValue=''}})
 window.addEventListener('storage',e=>{
  if(e.key!==key||e.newValue===baseRaw||blocked||conflicted||pendingWrites)return
- if(!e.newValue||document.querySelector('dialog[open]')||score!==null||weight!=='1'||document.activeElement?.matches('input,textarea,select')){
+ if(!e.newValue||document.querySelector('dialog[open]')||$('memoGrade')?.value||$('whenGrade')?.value||score!==null||weight!=='1'||document.activeElement?.matches('input,textarea,select')){
  statusNote('Neuer Stand in einem anderen Tab. Vor weiteren Änderungen neu laden.');return
  }
  try{
@@ -742,10 +1234,10 @@ function leaveDemo(){
 function gradeInfo(r){
  let all=r.m[d.t],cert=all.filter(n=>n.k===5),other=all.filter(n=>n.k!==5)
  if(!cert.length)return ''
- return '<p><b>Zeugnis zählt · '+cert.at(-1).p+' Punkte</b><br>Der zuletzt eingetragene Zeugniswert gilt für Übersicht und Prognose.'+(other.length?' Einzelnoten separat: '+fmt(sum(other.map(n=>n.p*n.w))/sum(other.map(n=>n.w)))+' Punkte.':'')+'</p>'
+ return '<p><b>Zeugnis zählt · '+(cert.at(-1).estimated?'ca. ':'')+cert.at(-1).p+' Punkte</b><br>Der zuletzt eingetragene Zeugniswert gilt für Übersicht und Prognose.'+(other.length?' Einzelnoten separat: '+fmt(individual(r))+' Punkte.':'')+'</p>'
 }
 
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=v=>v==null?'–':v.toFixed(2).replace('.',','),sum=a=>a.reduce((s,n)=>s+n,0),mean=a=>a.length?sum(a)/a.length:null,pt=(r,t=d.t)=>reportValue(r,t),individual=(r,t=d.t)=>{let a=r.m[t];return a.length?sum(a.map(n=>n.p*n.w))/sum(a.map(n=>n.w)):null},avg=t=>mean(d.rows.map(r=>pt(r,t)).filter(x=>x!=null)),btn=(label,fn,c='')=>'<button class="'+c+'" onclick="'+esc(fn)+'">'+label+'</button>',options=(a,i)=>a.map((v,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(v)+'</option>').join(''),bar=n=>'<div class="track"><div style="width:'+n/15*100+'%"></div></div>';
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=v=>v==null?'–':v.toFixed(2).replace('.',','),sum=a=>a.reduce((s,n)=>s+n,0),mean=a=>a.length?sum(a)/a.length:null,pt=(r,t=d.t)=>reportValue(r,t),avg=t=>mean(d.rows.map(r=>pt(r,t)).filter(x=>x!=null)),btn=(label,fn,c='')=>'<button class="'+c+'" onclick="'+esc(fn)+'">'+label+'</button>',options=(a,i)=>a.map((v,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(v)+'</option>').join(''),bar=n=>'<div class="track"><div style="width:'+n/15*100+'%"></div></div>';
 
 function styleTo(i){d.s=i;save()}
 function chart(){
@@ -763,11 +1255,11 @@ function go(i){if(i===page)panels[i].scrollTo({top:0,behavior:reduced.matches?'i
 window.onresize=()=>{deck.scrollLeft=page*deck.clientWidth;sync()};
 function choose(i,t=d.t){if(!enrolled(d.rows[i],t)){let j=terms.findIndex((_,k)=>enrolled(d.rows[i],k));if(j<0)return manageTerms();t=j}detail=i;d.t=t;score=null;weight='1';save();panels[1].scrollTop=0;go(1)}
 function group(a,active,fn,c='seg'){return '<div class="'+c+'">'+a.map((v,i)=>'<button type="button" aria-pressed="'+(active===i)+'" onclick="'+fn+'('+i+')">'+v+'</button>').join('')+'</div>'}
-function termTo(t){d.t=t;score=null;save()}
+function termTo(t){if(t!==d.t)pulse();d.t=t;score=null;save()}
 function mark(el){for(let b of el.parentNode.children)b.setAttribute('aria-pressed',b===el)}
-function pointTo(i){score=i;mark($('pointsPad').children[i]);$('hint').textContent=''}
-function kindTo(i){kind=i;$('weightLabel').style.display=i===5?'none':'';if(i===5){weight='1';$('wt').value='1'}mark($('kinds').children[i])}
-function record(e){e.preventDefault();if(score===null){$('hint').textContent='Wähle zuerst deine Punkte.';return}leaveDemo();let r=d.rows[detail];r.m[d.t].push({p:score,k:kind,w:+$('wt').value});let msg=types[kind]+' · '+score+' Punkte eingetragen';score=null;weight='1';save();$('hint').textContent=blocked?'Eingetragen · Bitte Backup sichern':msg}
+function pointTo(i){score=i;mark($('pointsPad').children[i]);$('hint').textContent='';pulse();showImpact()}
+function kindTo(i){if(i!==kind)pulse();kind=i;$('weightLabel').style.display=i===5?'none':'';if(i===5){weight='1';$('wt').value='1'}mark($('kinds').children[i]);showImpact()}
+function record(e){e.preventDefault();if(score===null){$('hint').textContent='Wähle zuerst deine Punkte.';return}leaveDemo();let r=d.rows[detail];r.m[d.t].push({p:score,k:kind,w:kind===5?1:+$('wt').value,...readFields()});let msg=types[kind]+' · '+score+' Punkte eingetragen';score=null;const t=d.t;saveState('Vor Noteneingabe',()=>{pulse('save');if(d.rows[detail]===r&&d.t===t&&score===null&&$('hint'))$('hint').textContent=msg});render();if(blocked&&$('hint'))$('hint').textContent='Eingetragen · Bitte Backup sichern'}
 function enrolled(r,t=d.t){return !!r&&!!((r.attend??15)&(1<<t))}
 function termControl(r,i){
  return '<fieldset class="termSet" data-row="'+i+'"><legend>'+esc(i<0?'Belegte Halbjahre':r.name)+'</legend><div class="termChoices">'+terms.map((t,j)=>'<button type="button" aria-pressed="'+enrolled(r,j)+'" onclick="switchTerm(this)">'+t+'</button>').join('')+'</div><small>'+(i<0?'Tippe zum Abwählen. Noten bleiben gespeichert.':'')+'</small></fieldset>'
@@ -793,10 +1285,10 @@ function termLink(){return d.rows.length?btn('Fächer nach Halbjahr  ›','manag
 function historyTable(){return '<div class="panel"><table><tr><th>Fach</th>'+terms.map(t=>'<th>'+t+'</th>').join('')+'</tr>'+d.rows.map((r,i)=>'<tr><td>'+btn(esc(r.name),'choose('+i+')','bare')+'</td>'+terms.map((_,t)=>'<td>'+(enrolled(r,t)?fmt(pt(r,t)):'<small>frei</small>')+'</td>').join('')+'</tr>').join('')+'<tr><th>Ø</th>'+terms.map((_,t)=>'<th>'+fmt(avg(t))+'</th>').join('')+'</tr></table></div>'}
 function overview(){
 let v=avg(d.t),prev=d.t?avg(d.t-1):null;
-return '<section class="hero"><svg class="land" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="currentColor" opacity=".08" d="M0 180Q140 100 280 150T560 135T800 125V200H0Z"/><path fill="#062c29" opacity=".22" d="M0 160Q140 230 330 155T630 160T800 140V200H0Z"/></svg><div><small>Halbjahresschnitt · '+terms[d.t]+'</small><div class="big">'+fmt(v)+' <span>/ 15</span></div><span>'+(v==null?'Noch keine Noten':prev==null?'Punkte':(v>prev?'+':'')+fmt(v-prev)+' zu '+terms[d.t-1])+'</span></div>'+chart()+'</section>'+(standalone()?'':btn('App installieren und teilen  ›','betaHelp()','installHint'))+abiCard()+'<div class="flex spread heading"><h2>Meine Fächer</h2>'+btn('＋ Fach','add()','bare')+''+btn(historyOpen?'Karten':'Verlauf','historyOpen=!historyOpen;render()','bare')+ '</div>'+termLink()+(d.rows.length?(historyOpen?historyTable():'<div class="grid">'+d.rows.map((r,i)=>{if(!enrolled(r))return '';let a=r.m[d.t];return btn('<span class="row"><span class="badge">'+esc(r.name.slice(0,2))+'</span><span>'+esc(r.name)+'<small>'+a.length+(a.length===1?' Note':' Noten')+'</small></span><b>'+fmt(pt(r))+'</b>›</span>'+bar(pt(r)),'choose('+i+')','panel')}).join('')+(detail<0?'<p>In '+terms[d.t]+' ist kein Fach belegt.</p>':'')+'</div>'):btn('+ Erstes Fach anlegen','add()','primary full'))+'<footer>Alle bewerteten Fächer zählen gleich. Der Schnitt ist keine amtliche Abiturnote.</footer>'}
-function grades(){return examLink()+(detail<0?termLink():'')+gradeForm()}
+return '<section class="hero"><svg class="land" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="currentColor" opacity=".08" d="M0 180Q140 100 280 150T560 135T800 125V200H0Z"/><path fill="#062c29" opacity=".22" d="M0 160Q140 230 330 155T630 160T800 140V200H0Z"/></svg><div><small>Halbjahresschnitt · '+terms[d.t]+'</small><div class="big">'+fmt(v)+' <span>/ 15</span></div><span>'+(v==null?'Noch keine Noten':prev==null?'Punkte':(v>prev?'+':'')+fmt(v-prev)+' zu '+terms[d.t-1])+'</span></div>'+chart()+'</section>'+(standalone()||location.protocol==='file:'?'':btn('App installieren und teilen  ›','betaHelp()','installHint'))+abiCard()+insightCard()+'<div class="flex spread heading"><h2>Meine Fächer</h2>'+btn('＋ Fach','add()','bare')+''+btn(historyOpen?'Karten':'Verlauf','historyOpen=!historyOpen;render()','bare')+ '</div>'+btn('Kursarten & Reihenfolge','manageCourses()','bare')+termLink()+(d.rows.length?(historyOpen?historyTable():'<div class="grid">'+d.rows.map((r,i)=>{if(!enrolled(r))return '';let a=r.m[d.t];return btn('<span class="row"><span class="badge">'+esc(r.name.slice(0,2))+'</span><span>'+esc(r.name)+'<small>'+a.length+(a.length===1?' Note':' Noten')+'</small></span><b>'+(r.m[d.t].filter(x=>x.k===5).at(-1)?.estimated?'≈ ':'')+fmt(pt(r))+'</b>›</span>'+bar(pt(r)),'choose('+i+')','panel')}).join('')+(detail<0?'<p>In '+terms[d.t]+' ist kein Fach belegt.</p>':'')+'</div>'):btn('+ Erstes Fach anlegen','add()','primary full')+btn('Zeugnis einlesen','openReports()','full'))+'<footer>Alle bewerteten Fächer zählen gleich. Der Schnitt ist keine amtliche Abiturnote.</footer>'}
+function grades(){return btn('Meine Fächer · Leistungs- & Profilfächer','manageCourses()','full')+examLink()+(detail<0?termLink():'')+gradeForm()}
 function gradeForm(){let r=d.rows[detail];if(!r)return '<p>Lege ein Fach an, um Punkte einzutragen.</p>'+btn('+ Fach','add()','primary');
-return '<div class="cols"><form class="panel" onsubmit="record(event)"><div class="flex spread"><h2>Neue Note</h2><button class="bare createSubject" type="button" onclick="add()">＋ Eigene Fächer hinzufügen</button></div><button type="button" class="subjectChoice" onclick="subjects()"><span>'+esc(r.name)+'</span><span>⌄</span></button><div id="kinds" class="two">'+types.map((k,i)=>'<button type="button" aria-pressed="'+(kind===i)+'" onclick="kindTo('+i+')">'+k+'</button>').join('')+'</div><div class="heading"><b>Punkte</b></div>'+group(Array.from({length:16},(_,i)=>i),score,'pointTo','pad').replace('class="pad"','class="pad" id="pointsPad"')+'<label id="weightLabel" '+(kind===5?'style="display:none"':'')+'>Gewicht (0,1 bis 10)<input required type="number" id="wt" inputmode="decimal" step="any" min=".1" max="10" oninput="weight=this.value" value="'+esc(weight)+'"></label>'+(d.demo?'<p>Beim Speichern deiner ersten Note werden die Beispielnoten entfernt. Deine Fächer bleiben.</p>':'')+'<button class="primary full">Note speichern</button><small id="hint" role="status"></small></form><section class="panel"><div class="flex spread"><h2>'+esc(r.name)+'</h2>'+btn('Fach bearbeiten','add(detail)','bare')+'</div><p>'+terms[d.t]+' · '+fmt(pt(r))+' / 15 Punkte</p>'+gradeInfo(r)+(r.m[d.t].map((n,j)=>btn('<span>'+types[n.k]+'<small>Gewicht '+n.w+'</small></span><b>'+n.p+' P.</b> ›','note('+j+')','row entry')).reverse().join('')||'<p>Noch keine Noten in diesem Halbjahr.</p>')+'<p>Mit Gewicht 2 zählt eine Note doppelt so viel wie mit Gewicht 1. Tippe auf eine Note, um sie zu ändern.</p></section></div>'}
+return '<div class="cols"><form class="panel" onsubmit="record(event)"><div class="flex spread"><h2>Neue Note</h2><button class="bare createSubject" type="button" onclick="add()">＋ Eigene Fächer hinzufügen</button></div><button type="button" class="subjectChoice" onclick="subjects()"><span>'+esc(r.name)+'</span><span>⌄</span></button><button type="button" class="bare full" onclick="add(detail)">'+courseName(r)+' ›</button><div id="kinds" class="two">'+types.map((k,i)=>'<button type="button" aria-pressed="'+(kind===i)+'" onclick="kindTo('+i+')">'+k+'</button>').join('')+'</div><div class="heading"><b>Punkte</b></div>'+group(Array.from({length:16},(_,i)=>i),score,'pointTo','pad').replace('class="pad"','class="pad" id="pointsPad"')+'<label id="weightLabel" '+(kind===5?'style="display:none"':'')+'>Gewicht (0,1 bis 10)<input required type="number" id="wt" inputmode="decimal" step="any" min=".1" max="10" oninput="weight=this.value;showImpact()" value="'+esc(weight)+'"></label><div id="impact" hidden aria-live="polite"></div>'+noteFields()+(d.demo?'<p>Beim Speichern deiner ersten Note werden die Beispielnoten entfernt. Deine Fächer bleiben.</p>':'')+'<button class="primary full">Note speichern</button><small id="hint" role="status"></small></form><section class="panel"><div class="flex spread"><h2>'+esc(r.name)+'</h2>'+btn('Fach bearbeiten','add(detail)','bare')+'</div><p>'+terms[d.t]+' · '+fmt(pt(r))+' / 15 Punkte</p>'+gradeInfo(r)+(r.m[d.t].map((n,j)=>btn('<span>' +types[n.k]+(n.estimated?' ≈':'')+(n.date?'<small>'+esc(n.date)+'</small>':'')+(n.memo?'<small>'+esc(n.memo)+'</small>':'')+'<small>Gewicht '+n.w+'</small></span><b>'+n.p+' P.</b> ›','note('+j+')','row entry')).reverse().join('')||'<p>Noch keine Noten in diesem Halbjahr.</p>')+'<p>Mit Gewicht 2 zählt eine Note doppelt so viel wie mit Gewicht 1. Tippe auf eine Note, um sie zu ändern.</p></section></div>'}
 const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone
 let installOffer=null,offlineReady=false
 function installStatus(){
@@ -814,26 +1306,26 @@ function betaHelp(){
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
  const ios='In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Falls angezeigt, „Als Web-App öffnen“ aktivieren und „Hinzufügen“ wählen.'
  const android='In Chrome das Menü ⋮ öffnen. „Zum Startbildschirm hinzufügen“ und dann „Installieren“ wählen.'
- const body=standalone()?'Du nutzt die installierte Web-App.':apple?ios:/Android/.test(navigator.userAgent)?android:'iPhone und iPad · '+ios+'<br><br>Android · '+android
+ const body=location.protocol==='file:'?'Lokale Vorschau · Installation und Updates erfordern die gehostete Webversion.':standalone()?'Du nutzt die installierte Web-App.':apple?ios:/Android/.test(navigator.userAgent)?android:'iPhone und iPad · '+ios+'<br><br>Android · '+android
  const box=$('betaHelp')
- box.innerHTML='<header><h2>AbiNord Beta</h2>'+btn('Fertig','closeBeta()','bare')+'</header><p>'+body+'</p><button hidden id="installNow" class="primary full" onclick="installBeta()">App installieren</button><p id="offlineStatus"></p><h3>Deine Testdaten</h3><p>Die App speichert Noten in diesem Browser oder der installierten App. Installiere sie am besten vor der ersten Eingabe. Sichere wichtige Daten unter Einstellungen → Backup sichern.</p><p>Die Prognose gilt für die gymnasiale Oberstufe 2027. Bitte prüfe Sonderfälle mit deiner Schule.</p><h3>Feedback</h3><p>Schick der Person, die dich eingeladen hat, dein Gerät, den letzten Schritt und was du erwartet hast. Lass Namen und Noten weg.</p>'+btn('App-Link teilen','shareBeta()','full')+'<p id="shareResult" role="status"></p><small>Version 0.1.0 · Beta</small>'
+ box.innerHTML='<header><h2>AbiNord Beta</h2>'+btn('Fertig','closeBeta()','bare')+'</header><p>'+body+'</p><button hidden id="installNow" class="primary full" onclick="installBeta()">App installieren</button><p id="offlineStatus"></p><h3>Deine Testdaten</h3><p>Die App speichert Noten in diesem Browser oder der installierten App. Installiere sie am besten vor der ersten Eingabe. Sichere wichtige Daten unter Einstellungen → Backup sichern.</p><p>Die Prognose gilt für die gymnasiale Oberstufe 2027. Bitte prüfe Sonderfälle mit deiner Schule.</p><h3>Feedback</h3><p>Schick der Person, die dich eingeladen hat, dein Gerät, den letzten Schritt und was du erwartet hast. Lass Namen und Noten weg.</p>'+btn('App-Link teilen','shareBeta()','full')+'<p id="shareResult" role="status"></p><small>Version 0.2.2 · Beta</small>'
  box.showModal();installStatus()
 }
 function closeBeta(){$('betaHelp').close()}
 async function shareBeta(){
  const url=new URL('./',location.href).href
  try{
- if(navigator.share){await navigator.share({title:'AbiNord Beta',url});return}
+ if(location.protocol==='file:'){$('shareResult').textContent='Diese Vorschau liegt lokal. Teile für den Test die HTML-Datei.';return}if(navigator.share){await navigator.share({title:'AbiNord Beta',url});return}
  await navigator.clipboard.writeText(url);$('shareResult').textContent='Link kopiert'
  }catch(e){if(e.name!=='AbortError')$('shareResult').textContent=url}
 }
-function betaCard(){return '<section class="panel"><h2>AbiNord · Beta</h2><p>Noten bleiben auf diesem Gerät. Sichere sie vor einem Wechsel.</p>'+btn('Installation, Teilen & Feedback','betaHelp()','full')+'</section><br>'}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{offlineReady=true;installStatus()}).catch(()=>installStatus())
+function betaCard(){return '<section class="panel"><h2>AbiNord · Beta 0.2.2</h2><details class="versions"><summary>Was ist neu?</summary><section><small>Beta 0.2.2</small><h3>Notenvorschau und Haptik</h3><p>Schon vor dem Speichern siehst du, wie sich Punkte und Gewicht auf deinen Fachschnitt auswirken. Eine vorhandene Zeugnisnote bleibt erkennbar.</p><p>Auf unterstützten Geräten kannst du drei Vibrationsmuster testen und festlegen, wann die App vibriert.</p></section><section><small>Beta 0.2.1</small><h3>Hell und dunkel</h3><p>AbiNord startet im hellen Modus. Den Sonne-Mond-Schalter kannst du antippen oder ziehen. Deine Auswahl bleibt auf dem Gerät.</p><p>Die vier Farbpaletten zeigen eine Vorschau. Offene Noteneingaben bleiben beim Wechsel erhalten.</p></section><section><small>Beta 0.2.0</small><h3>Zeugnisse, Fächer und Abiturziel</h3><p>Der Import liest Wortnoten aus PDF-Text und eingefügtem Text. Geschätzte Werte kannst du vor der Übernahme korrigieren.</p><p>Leistungs- und Profilfächer lassen sich direkt im Fach bearbeiten. Du kannst Notizen, Datum und Klausurgewichtung ergänzen.</p><p>Mit Zielrechner, Verlauf und Simulation kannst du mögliche Noten ausprobieren, ohne deine Einträge zu ändern.</p></section><section><small>Beta 0.1.0</small><h3>Erste öffentliche Beta</h3><p>Noten lokal verwalten, Fächer nach Halbjahr auswählen und die Abi-Prognose planen. Offline-Nutzung und JSON-Backups sind dabei.</p></section></details><p>Noten bleiben auf diesem Gerät. Sichere sie vor einem Wechsel.</p>'+btn('Installation, Teilen & Feedback','betaHelp()','full')+reminder()+(location.protocol==='file:'?'':btn('Nach Updates suchen','checkUpdate()','bare')+'<small id="versionStatus" role="status"></small>')+'</section><br>'}
+if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{offerUpdate(reg);reg.onupdatefound=()=>{const w=reg.installing;if(w)w.onstatechange=()=>{if(w.state==='installed')setTimeout(()=>offerUpdate(reg),50)}};return navigator.serviceWorker.ready}).then(()=>{offlineReady=true;installStatus()}).catch(()=>installStatus())
 
-function settings(){return '<div class="cols"><div>'+betaCard()+stateSettings()+termLink()+'<section class="panel"><h2>Einführung</h2><p>Übe mit einer Probenote, ohne deine Daten zu ändern.</p>'+btn('Einführung wiederholen','startGuide()','primary')+'</section><br><section class="panel"><h2>Farbschema</h2><p>Deine Auswahl gilt für alle Ansichten.</p>'+group(themes.map((v,i)=>'<i class="swatch" style="background:'+colors[i]+'"></i>'+v),d.s,'styleTo','two')+'</section><br><section class="panel"><h2>Meine Daten</h2><p>'+(d.demo?'Du verwendest Beispieldaten. Starte leer oder importiere dein Backup.':'Du verwendest eigene Daten.')+' Das Zurücksetzen ersetzt alle Fächer und Noten.</p><div class="flex">'+btn('Leer starten','resetData(false)')+btn('Beispiel laden','resetData(true)')+'</div></section></div><section class="panel"><h2>Fächer & Zeugnisse</h2><p>Wähle deine Fächer oder lege eigene an.</p>'+btn('Eigene Fächer hinzufügen','subjects(true)','full')+'<p>PDF oder Bild direkt auf diesem Gerät prüfen. Automatische Vorschläge für lesbaren PDF-Text und passende Scans. Pro Datei ein Halbjahr.</p>'+btn('Zeugnisse einlesen','openReports()','primary full')+'<p>Bereits belegte Felder werden übersprungen. Bestätige für jede Datei das Halbjahr.</p><h2>Backup & Import</h2><p>'+btn('Wiederherstellung','recover()','full')+'</p><p>Die Noten bleiben in diesem Browser. Sichere sie vor einem Geräte- oder Dateiewechsel als unverschlüsselte JSON-Datei.</p><div class="flex">'+btn('Backup sichern','backup()','primary')+btn('JSON importieren','pickFile()')+'</div><p>Der Import ersetzt nach Bestätigung den aktuellen Stand. Studio-Backups enthalten alle Noten. Aus AbiNord-Q1.json werden Fächer und Zeugniswerte mit Gewicht 1 übernommen.</p></section></div>'}
+function settings(){return '<div class="cols"><div>'+appearance()+pulsePanel()+betaCard()+'<section class="panel"><h2>Mein Abitur</h2>'+preferences()+btn('Meine Fächer & Kursarten','manageCourses()','full')+'</section><br>'+stateSettings()+termLink()+'<section class="panel"><h2>Einführung</h2><p>Übe mit einer Probenote, ohne deine Daten zu ändern.</p>'+btn('Einführung wiederholen','startGuide()','primary')+'</section><br><section class="panel"><h2>Meine Daten</h2><p>'+(d.demo?'Du verwendest Beispieldaten. Starte leer oder importiere dein Backup.':'Du verwendest eigene Daten.')+' Das Zurücksetzen ersetzt alle Fächer und Noten.</p><div class="flex">'+btn('Leer starten','resetData(false)')+btn('Beispiel laden','resetData(true)')+'</div></section></div><section class="panel"><h2>Fächer & Zeugnisse</h2><p>Wähle deine Fächer oder lege eigene an.</p>'+btn('Eigene Fächer hinzufügen','subjects(true)','full')+'<p>PDF oder Bild direkt auf diesem Gerät prüfen. PDF-Text mit Wortnoten, Schulnoten oder Punkten. Bei Fotos und Scans die Werte prüfen und ggf. von Hand ergänzen. Pro Datei ein Halbjahr.</p>'+btn('Zeugnisse einlesen','openReports()','primary full')+btn('Zeugnistext einfügen','textReport()','full')+'<p>Bereits vorhandene Zeugnisnoten werden übersprungen. Bestätige für jede Datei das Halbjahr.</p><h2>Backup & Import</h2><p>'+btn('Wiederherstellung','recover()','full')+'</p><p>Die Noten bleiben in diesem Browser. Sichere sie vor einem Geräte- oder Dateiewechsel als unverschlüsselte JSON-Datei.</p><div class="flex">'+btn('Backup sichern','backup()','primary')+btn('JSON importieren','pickFile()')+'</div><p>Der Import ersetzt nach Bestätigung den aktuellen Stand. Studio-Backups enthalten alle Noten. Aus AbiNord-Q1.json werden Fächer und Zeugniswerte mit Gewicht 1 übernommen.</p></section>'+feedback()+'</div>'}
 function render(){
-document.body.dataset.s=d.s;if(!enrolled(d.rows[detail])){detail=d.rows.findIndex(r=>enrolled(r));score=null;weight='1'}
-panels.forEach((p,i)=>{p.setAttribute('aria-label',names[i]);p.innerHTML='<div class="wrap"><header><div class="flex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="var(--hero)"/><path d="M8 28 18 10l5 10 4-6 6 14H8Z" fill="var(--on)"/><path d="M12 28 20 21l5 7" fill="var(--hero)"/></svg>AbiNord</div>'+btn(d.demo?'Beispieldaten ›':'Meine Daten ›','go(2)')+'</header>'+historyNotice()+(d.reviewLegacy?'<div class="notice">Älterer Stand mit Änderungen. Prüfe Beispielnoten, Fachnamen und Prüfungsplätze. '+btn('Verstanden','reviewed()','bare')+'</div>':'')+(blocked?'<div class="notice">'+(broken?'Alter Speicherstand nicht lesbar. Keine Änderungen gespeichert. '+btn('Wiederherstellung','recover()','bare'):'Speicherung nicht verfügbar. Bitte Backup sichern.')+'</div>':'')+'<h1>'+names[i]+'</h1>'+(i<2?group(terms,d.t,'termTo'):'')+[overview,grades,settings][i]()+'</div>'});sync()}
+document.body.dataset.s=d.s;themeChrome();if(!enrolled(d.rows[detail])){detail=d.rows.findIndex(r=>enrolled(r));score=null;weight='1'}
+panels.forEach((p,i)=>{p.setAttribute('aria-label',names[i]);p.innerHTML='<div class="wrap"><header><div class="flex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="var(--hero)"/><path d="M8 28 18 10l5 10 4-6 6 14H8Z" fill="var(--on)"/><path d="M12 28 20 21l5 7" fill="var(--hero)"/></svg>AbiNord</div>'+btn(d.demo?'Beispieldaten ›':'Meine Daten ›','go(2)')+'</header>'+historyNotice()+(d.reviewLegacy?'<div class="notice">Älterer Stand mit Änderungen. Prüfe Beispielnoten, Fachnamen und Prüfungsplätze. '+btn('Verstanden','reviewed()','bare')+'</div>':'')+(blocked?'<div class="notice">'+(broken?'Alter Speicherstand nicht lesbar. Keine Änderungen gespeichert. '+btn('Wiederherstellung','recover()','bare'):'Speicherung nicht verfügbar. Bitte Backup sichern.')+'</div>':'')+'<h1>'+names[i]+'</h1>'+(i<2?group(terms,d.t,'termTo'):'')+[overview,grades,settings][i]()+'</div>'});refreshPulse();showImpact();sync()}
 
 function confirmAction(title,message,label,action){
  const box=$('verify')
@@ -845,24 +1337,24 @@ function confirmAction(title,message,label,action){
 function ask(title,body,ok,fn,del){let m=$('modal');m.innerHTML='<form id="form"><h2>'+title+'</h2>'+body+'<div class="flex"><button class="primary">'+ok+'</button><button type="button" id="cancel">Abbrechen</button>'+(del?'<button type="button" id="del">Löschen</button>':'')+'</div></form>';$('cancel').onclick=()=>m.close();$('form').onsubmit=e=>{e.preventDefault();if(fn()!==false){if(d.demo)protectDemo(d);m.close();save()}};if(del){
  const subject=title==='Fach bearbeiten',row=d.rows[detail],count=row.m.flat().length
  $('del').textContent=subject?'In allen Halbjahren löschen':'Note löschen'
- $('del').onclick=()=>confirmAction(subject?'„'+row.name+'“ löschen?':'Note löschen?',subject?(count?'Das Fach und '+(count===1?'eine Note':count+' Noten')+' aus allen Halbjahren werden gelöscht.':'Dieses Fach hat noch keine Noten.'):'Diese Note wird aus '+row.name+' in '+terms[d.t]+' entfernt.',subject?'Fach löschen':'Note löschen',()=>{del();if(d.demo)protectDemo(d);m.close();save()})
+ $('del').onclick=()=>confirmAction(subject?'„'+row.name+'“ löschen?':'Note löschen?',subject?(count?'Das Fach und '+(count===1?'eine Note':count+' Noten')+' aus allen Halbjahren werden gelöscht.':'Dieses Fach hat noch keine Noten.'):'Diese Note wird aus '+row.name+' in '+terms[d.t]+' entfernt.',subject?'Fach löschen':'Note löschen',()=>{const before=JSON.stringify(d);del();if(d.demo)protectDemo(d);m.close();save('Vor dem Löschen');offerUndo(before)})
 }m.showModal()}
 function add(i=-1){
  if(i<0)return subjects(false,true)
- ask('Fach bearbeiten','<label>Fachname<input required maxlength="60" id="name" value="'+esc(d.rows[i].name)+'"></label>'+termControl(d.rows[i],-1)+categoryUI(d.rows[i]),'Speichern',()=>{
+ ask('Fach bearbeiten','<label>Fachname<input required maxlength="60" id="name" value="'+esc(d.rows[i].name)+'"></label>'+courseFields(d.rows[i])+termControl(d.rows[i],-1)+categoryUI(d.rows[i]),'Speichern',()=>{
  let input=$('name'),name=input.value.trim()
  if(!name||d.rows.some((x,j)=>j!==i&&norm(x.name)===norm(name))){
  input.setCustomValidity('Bitte einen eindeutigen Namen angeben.');input.oninput=()=>input.setCustomValidity('');input.reportValidity();return false}
- d.rows[i].attend=termMask($('form').querySelector('fieldset'));d.rows[i].name=name;d.rows[i].category=$('category').value
+ if(!saveCourse(d.rows[i]))return false;d.rows[i].attend=termMask($('form').querySelector('fieldset'));d.rows[i].name=name;d.rows[i].category=$('category').value
  },()=>{d.rows.splice(i,1);detail=Math.min(i,d.rows.length-1);score=null;weight='1'})
 }
-function note(j=-1){let n=d.rows[detail]?.m[d.t][j];ask((n?'Note bearbeiten':'Neue Note')+' · '+terms[d.t],'<p>'+esc(d.rows[detail].name)+'</p><label>Art<select id="kind" onchange="editWeight(this)">'+options(types,n?.k||0)+'</select></label><label>Punkte (0–15)<input required type="number" inputmode="numeric" min="0" max="15" id="points" value="'+(n?.p??'')+'"></label><label id="editWeightLabel" '+(n?.k===5?'hidden':'')+'>Gewicht (0,1–10)<input required type="number" step="any" min=".1" max="10" id="weight" value="'+(n?.w??1)+'"></label>','Speichern',()=>{let a=d.rows[detail].m[d.t];a[j<0?a.length:j]={p:+$('points').value,w:+$('kind').value===5?1:+$('weight').value,k:+$('kind').value}},n?()=>d.rows[detail].m[d.t].splice(j,1):null)}
+function note(j=-1){let n=d.rows[detail]?.m[d.t][j];ask((n?'Note bearbeiten':'Neue Note')+' · '+terms[d.t],'<p>'+esc(d.rows[detail].name)+'</p><label>Art<select id="kind" onchange="editWeight(this)">'+options(types,n?.k||0)+'</select></label><label>Punkte (0–15)<input required type="number" inputmode="numeric" min="0" max="15" id="points" value="'+(n?.p??'')+'"></label><label id="editWeightLabel" '+(n?.k===5?'hidden':'')+'>Gewicht (0,1–10)<input required type="number" step="any" min=".1" max="10" id="weight" value="'+(n?.w??1)+'"></label>'+noteFields(n)+(n?.estimated?'<small>Geschätzter Mittelwert aus dem Zeugnis. Ändere die Punkte, wenn du den genauen Wert kennst.</small>':''),'Speichern',()=>{let a=d.rows[detail].m[d.t];a[j<0?a.length:j]={p:+$('points').value,w:+$('kind').value===5?1:+$('weight').value,k:+$('kind').value,...readFields(),...(n?.estimated&&n.p===+$('points').value&&+$('kind').value===5?{estimated:true}:{})}},n?()=>d.rows[detail].m[d.t].splice(j,1):null)}
 function editWeight(el){let hidden=el.value==='5';$('editWeightLabel').hidden=hidden;if(hidden)$('weight').value='1'}
-function backup(){exportState(JSON.stringify(d),'AbiNord-Studio.json')}
+function backup(){backupNow()}
 function resetData(demo){confirmAction('Daten ersetzen?','Sichere deine Daten vor dem Zurücksetzen als Datei. Der bisherige Stand wird bei verfügbarem Speicher lokal gesichert.',demo?'Beispiel laden':'Leer starten',()=>{if(blocked)return alert('Speicher nicht verfügbar. Bitte Backup sichern.');score=null;weight='1';detail=-1;let s=d.s,a=d.abi;d=sample();d.s=s;d.abi=a?planDefault(a.code):undefined;if(!demo){d.demo=false;d.rows=[];d.t=0}save('Vor Zurücksetzen');go(demo?0:1)})}
 function pickFile(){$('file').value='';$('file').click()}
 function decode(x){let y;if(x.studio===1)y=x.data;else if(x.version===1)y={s:d.s,abi:d.abi?planDefault(d.abi.code):undefined,t:1,demo:false,rows:x.rows.map(r=>({name:r.name,m:r.marks.map(p=>p===null?[]:[{p,w:1,k:5}])}))};if(!valid(y))throw Error();return protectDemo(y)}
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let y=decode(JSON.parse(await f.text()));ask('Backup übernehmen?', '<p>'+y.rows.length+' Fächer · '+sum(y.rows.map(x=>x.m.flat().length))+' Noten. Die aktuellen Daten werden ersetzt.</p>','Übernehmen',()=>{if(!prepareRecovery())return false;if(!y.abi&&d.abi)y.abi=planDefault(d.abi.code);d=y;score=null;detail=-1;go(0)})}catch{ask('Backup nicht übernommen','<p>Prüfe Dateiformat, doppelte Fachnamen, Prüfungsplätze und Punktwerte. Deine bisherigen Daten bleiben erhalten.</p>','OK',()=>{})}};
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let y=decode(JSON.parse(await f.text()));if(JSON.stringify(y)===JSON.stringify(d))return alert('Dieser Stand ist bereits geladen.');ask('Backup übernehmen?', '<p>'+y.rows.length+' Fächer · '+sum(y.rows.map(x=>x.m.flat().length))+' Noten. '+esc(y.rows.slice(0,6).map(r=>r.name).join(', '))+(y.rows.length>6?' …':'')+'. Die aktuellen Daten werden ersetzt.</p>','Übernehmen',()=>{if(!prepareRecovery())return false;if(!y.abi&&d.abi)y.abi=planDefault(d.abi.code);d=y;score=null;detail=-1;go(0)})}catch{ask('Backup nicht übernommen','<p>Prüfe Dateiformat, doppelte Fachnamen, Prüfungsplätze und Punktwerte. Deine bisherigen Daten bleiben erhalten.</p>','OK',()=>{})}};
 
 const catalog=[
 ['Sprachen','Deutsch','Englisch','Französisch','Spanisch','Latein','Italienisch','Russisch','Dänisch','Altgriechisch','Chinesisch','Türkisch','Niederländisch','Polnisch','Japanisch'],
@@ -996,28 +1488,114 @@ function scanSH(ctx){
  }
  return out
 }
-function textGrades(lines){
- let names=[...new Set([...d.rows.map(r=>r.name),...catalog.flatMap(g=>g.slice(1))])].sort((a,b)=>b.length-a.length),found=new Map()
- for(let line of lines){
- let s=norm(line)
- for(let name of names){
- let at=s.indexOf(norm(name))
- if(at<0)continue
- let rest=s.slice(at+norm(name).length)
- let m=rest.match(/^.{0,18}?\(\s*(0?\d|1[0-5])\s*p/)||rest.match(/^\s*[:–-]?\s*(0?\d|1[0-5])(?:\s*p(?:unkte?)?\.?\b|\s*$)/)
- if(m){found.set(name,+m[1]);s=s.slice(0,at)+' '+rest.slice(m[0].length)}
+// German report cards. Keep the original label separate from the proposed points.
+function readMark(raw,mode='auto'){
+ const x=norm(String(raw)).replace(/[−–—]/g,'-').replace(/\s*\(([+-])\)$/,'$1').replace(/\.$/,'')
+ const word=x.match(/^(sehr\s*gut|sg|gut|g|befriedigend|befr|bef|ausreichend|ausr|aus|mangelhaft|mang|mgh|ungenügend|ungenuegend|ungen|ung)\.?\s*([+-]?)$/)
+ const digit=x.match(/^(note\s*|punkte?\s*)?(0?\d|1[0-5])\s*([+-]?)\s*(p(?:kt|unkt)?e?n?\.?)?$/)
+ if(!word&&!digit)return {p:'',raw}
+ let grade=word?({s:1,g:2,b:3,a:4,m:5,u:6})[word[1][0]]:+digit[2]
+ const sign=word?word[2]:digit[3]
+ if(!word&&!sign&&digit[1]?.trim()!=='note'){
+  if(digit[4]||digit[1]||mode==='points'||grade>6||grade===0||digit[2].startsWith('0'))return {p:grade,raw}
+  if(mode==='auto')return {p:'',raw,unclear:true}
  }
- }
- return [...found]
+ if(grade<1||grade>6||grade===6&&sign)return {p:'',raw,unclear:true}
+ return {p:grade===6?0:17-3*grade+(sign==='+'?1:sign==='-'?-1:0),raw,estimated:!sign&&grade!==6,converted:true}
 }
+function reportSuggestions(lines){
+ const names=new Map()
+ for(const s of [...catalog.flatMap(g=>g.slice(1)),...d.rows.map(r=>r.name)]){
+  names.set(norm(s),s)
+  if(Object.hasOwn(aliases,s))for(let alias of aliases[s].split(' '))if(!names.has(norm(alias)))names.set(norm(alias),s)
+ }
+ const rx=new RegExp('(?<![\\p{L}\\d])('+[...names.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d])','giu')
+ const found=[]
+ let last=''
+ for(let line of lines){
+  let s=line.trim().replace(/\s+/g,' '),hits=[...s.matchAll(rx)]
+  if(!hits.length&&last&&readMark(s,'school').p!==''){found.push([last,s]);last='';continue}
+  last=''
+  if(!hits.length){
+   const custom=s.match(/^([\p{L}][\p{L} .&/'()-]{1,59}?)\s*(?::|\||\s)\s*(.+)$/u)
+   if(custom&&!/^(note|noten|punkt|punkte|durchschnitt|klasse|fehltage|fehlstunden|name|verhalten|mitarbeit|versäumnisse|jahrgang)$/i.test(custom[1])&&readMark(custom[2],'school').p!=='')found.push([custom[1].trim(),custom[2]])
+  }
+  hits.forEach((h,i)=>{
+   let name=names.get(norm(h[0])),v=s.slice(h.index+h[0].length,hits[i+1]?.index).trim().replace(/^(?:(?:[:|·–—-]|\.\.+|\(?(?:lk|gk|eA|gA)\)?)\s*)+/i,'').trim()
+   v=v.replace(/^(?:Leistungskurs|Grundkurs|Profilfach|Kernfach|Leistungsfach|\(?(?:erhöhtes|grundlegendes) (?:Anforderungs)?niveau\)?)\s*[:–-]?\s*/i,'')
+   if(!v){last=name;return}
+   if(/^(?:befreit|entfällt|nicht |ohne |n\.\s*[bt]|teilgenommen|--)/i.test(v))return
+   let explicit=v.match(/(?:^|\()\s*(0?\d|1[0-5])\s*(?:punkte?n?|pkt|p)\.?\s*(?:\)|$)/i)
+   if(explicit)v=explicit[0].replace(/[()]/g,'').trim()
+   else v=v.replace(/^(.+?)\s*\(([1-6][+-]?)\)$/i,(all,label,value)=>readMark(label).p===readMark(value,'school').p?label:all)
+   if(v.length<=40)found.push([name,v])
+  })
+ }
+ return found
+}
+function textGrades(lines){return reportSuggestions(lines).map(([s,v])=>[s,readMark(v).p]).filter(x=>x[1]!=='')}
+function captureMarks(){return Array.from($('marks').children,row=>[row.children[0].value,row.children[1].value,row.meta])}
+function showMark(row){
+ const m=row.meta,info=row.lastElementChild
+ info.hidden=!m
+ if(!m)return
+ info.textContent=m.manual?'Manuell geprüft · '+m.raw:m.unclear?'„'+m.raw+'“ · Notensystem wählen oder Punkte eintragen':m.p===''?'„'+m.raw+'“ · bitte selbst zuordnen':m.raw+' → '+m.p+' P.'+(m.estimated?' · geschätzter Mittelwert':'')
+ info.className=!m.manual&&(m.estimated||m.p==='')?'warn':''
+}
+function markRow(name='',p='',meta=null){
+ let row=document.createElement('div');row.className='markrow'
+ row.innerHTML='<input aria-label="Fachname" maxlength="60" placeholder="Fach"><input aria-label="Punkte" type="number" inputmode="numeric" min="0" max="15" placeholder="0–15"><button class="bare" aria-label="Zeile entfernen" onclick="this.parentNode.remove()">×</button><small></small>'
+ row.children[0].value=name;row.children[1].value=p;row.meta=meta
+ row.children[1].oninput=()=>{if(row.meta){row.meta.manual=true;showMark(row)}}
+ showMark(row);$('marks').append(row)
+}
+function changeMarkMode(mode){
+ report.modes[report.page]=mode
+ for(let row of $('marks').children){
+  if(!row.meta||row.meta.manual)continue
+  row.meta=readMark(row.meta.raw,mode);row.children[1].value=row.meta.p;showMark(row)
+ }
+}
+function reportTools(){
+ const div=document.createElement('div')
+ div.innerHTML='<label>Zahlen ohne Einheit<select id="markMode" onchange="changeMarkMode(this.value)"><option value="auto">1–6 erst prüfen</option><option value="school">Schulnoten · 2 = 11 Punkte</option><option value="points">Punkte · 2 = 2 Punkte</option></select></label><small>Wortnoten ohne Tendenz ergeben Schätzwerte. Prüfe jede Zeile. Entferne unpassende Vorschläge. Weitere Seiten mit Noten bitte öffnen.</small><details><summary>Text einfügen oder ergänzen</summary><textarea id="pasteMarks" placeholder="Deutsch sehr gut&#10;Mathematik 2+&#10;Englisch 12 Punkte"></textarea>'+btn('Zeilen ergänzen','appendMarks()','full')+'</details>'
+ $('marks').before(div);$('markMode').value=report.modes[report.page]||'auto'
+}
+function appendMarks(){
+ let list=reportSuggestions($('pasteMarks').value.split(/\r?\n/))
+ if(!list.length)return alert('Kein Fach erkannt. Nutze eine Zeile pro Fach oder ergänze die Punkte manuell.')
+ for(let [s,v] of list){
+  let m=readMark(v,$('markMode').value)
+  let empty=[...$('marks').children].find(r=>!r.meta&&!r.children[1].value&&(!r.children[0].value||norm(r.children[0].value)===norm(s)))
+  empty?.remove();markRow(s,m.p,m)
+ }
+ $('pasteMarks').value=''
+}
+function textReport(){
+ queue=[{name:'Zeugnistext',textOnly:true}];batch=[];nextReport()
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 async function loadPage(n){
- if(report?.page&&$('marks'))report.pages[report.page]=[...$('marks').children].map(row=>[row.children[0].value,row.children[1].value])
+ if(!validatePage())return; if(report?.page&&$('marks'))report.pages[report.page]=captureMarks()
  $('sheetActions').innerHTML=''
  let id=++ticket,r=report
  $('review').innerHTML='<p>Zeugnis wird auf diesem Gerät gelesen …</p>'
  try{
  let cv=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}),lines=[]
- if(r.pdf){
+ if(r.textOnly){cv.width=1;cv.height=1}else if(r.pdf){
  let page=await r.pdf.getPage(n),v=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(1920/v.width,3000/v.height)})
  cv.width=Math.round(view.width);cv.height=Math.round(view.height)
  await page.render({canvasContext:ctx,viewport:view}).promise
@@ -1035,29 +1613,29 @@ async function loadPage(n){
  }
  if(id!==ticket||!sheet.open)return
  r.page=n
- let pairs=textGrades(lines),mode='Text erkannt'
+ let pairs=reportSuggestions(lines).map(([s,v])=>{let m=readMark(v);return [s,m.p,m]}),mode='Text erkannt'
  if(!pairs.length&&Math.abs(cv.height-2700)<60){
  let possible=scanSH(ctx)
  if(possible.length>=5){pairs=possible;mode='Vorschlag für das Layout · Zuordnung prüfen'}
  }
- let names=d.demo?[]:d.rows.map(x=>x.name)
+ let names=r.textOnly||d.demo?[]:d.rows.map(x=>x.name)
  r.pairs=r.pages[n]??(pairs.length?pairs:names.map(s=>[s,'']))
- if(!r.pairs.length)r.pairs=[['','']]
- $('review').innerHTML='<div class="paper"><div class="flex spread">'+(n>1?btn('‹','loadPage('+(n-1)+')'):'')+'Seite '+n+' / '+(r.pdf?.numPages||1)+(n<(r.pdf?.numPages||1)?btn('›','loadPage('+(n+1)+')'):'')+btn('Zoom','sheet.querySelector(".paper").classList.toggle("zoom")','bare')+'</div><div id="scan"></div></div><div><h3>'+esc(r.file.name)+'</h3>'+'<p><b>Halbjahr bestätigen</b>'+(r.guess==null?'':' · Vorschlag aus dem Dateinamen: '+terms[r.guess])+'</p>'+group(terms,r.t,'reportTerm')+'<p>'+(pairs.length?mode+'. '+pairs.length+' Vorschläge. Bitte mit dem Original vergleichen.':'Keine sichere Erkennung. Ergänze die Punkte neben der Vorlage.')+' Leere Felder bleiben frei.</p><div id="marks"></div>'+btn('＋ Zeile','markRow()','bare')+'</div>'
- $('scan').append(cv);if(mode.startsWith('Vorschlag'))$('scan').scrollTop=cv.clientHeight*.42;r.pairs.forEach(([s,p])=>markRow(s,p))
- $('sheetActions').innerHTML=btn(queue.length?'Nächstes Zeugnis':'Prüfen und übernehmen','stageReport()','primary full');$('sheetActions').firstElementChild.disabled=r.t===null
+ if(!r.pairs.length&&!r.textOnly)r.pairs=[['','']]
+ $('review').innerHTML='<div class="paper"><div class="flex spread">'+(n>1?btn('‹','loadPage('+(n-1)+')'):'')+'Seite '+n+' / '+(r.pdf?.numPages||1)+(n<(r.pdf?.numPages||1)?btn('›','loadPage('+(n+1)+')'):'')+btn('Zoom','sheet.querySelector(".paper").classList.toggle("zoom")','bare')+'</div><div id="scan"></div></div><div><h3>'+esc(r.file.name)+'</h3>'+'<p><b>Halbjahr bestätigen</b>'+(r.guess==null?'':' · Vorschlag aus dem Dateinamen: '+terms[r.guess])+'</p>'+group(terms,r.t,'reportTerm')+'<p>'+(r.textOnly?'Eine Zeile pro Fach. Wähle für Zahlen ohne Einheit das Notensystem.':pairs.length?mode+'. '+pairs.length+' Vorschläge. Bitte mit dem Original vergleichen.':'Keine sicheren Treffer. Ergänze Punkte oder füge Text ein.')+' Leere Felder bleiben frei.</p><div id="marks"></div>'+btn('＋ Zeile','markRow()','bare')+'</div>'
+ $('scan').append(cv);if(mode.startsWith('Vorschlag'))$('scan').scrollTop=cv.clientHeight*.42;reportTools();r.pairs.forEach(args=>markRow(...args))
+ if(r.textOnly){$('review').querySelector('.paper').remove();$('pasteMarks').parentElement.open=true;$('review').classList.add('textOnly')};$('sheetActions').innerHTML=btn(queue.length?'Nächstes Zeugnis':'Prüfen und übernehmen','stageReport()','primary full');$('sheetActions').firstElementChild.disabled=r.t===null
  }catch(e){console.warn(e);$('review').textContent='Datei nicht lesbar. Bitte ein ungeschütztes PDF, JPG oder PNG auswählen.'}
 }
 function reportTerm(i){report.t=i;$('sheetActions').firstElementChild.disabled=false;mark($('review').querySelector('.seg').children[i])}
-function markRow(name='',p=''){
- let row=document.createElement('div');row.className='markrow'
- row.innerHTML='<input aria-label="Fachname" maxlength="60" placeholder="Fach" value="'+esc(name)+'"><input aria-label="Punkte" type="number" inputmode="numeric" min="0" max="15" placeholder="0–15" value="'+p+'"><button class="bare" aria-label="Zeile entfernen" onclick="this.parentNode.remove()">×</button>'
- $('marks').append(row)
-}
+
+
+
+
+
 async function nextReport(){
  let file=queue.shift(),id=++ticket
  let match=file.name.match(/(?:^|[^a-z0-9])q([12])[._ -]*([12])(?:$|[^0-9])/i)
- report={file,t:null,guess:match?(+match[1]-1)*2+(+match[2]-1):null,pages:{}}
+ report={file,textOnly:file.textOnly,t:null,guess:match?(+match[1]-1)*2+(+match[2]-1):null,pages:{},modes:{}}
  sheet.classList.add('reader')
  sheet.innerHTML='<header><h2 id="sheetTitle">Zeugnis prüfen</h2>'+btn('Abbrechen','sheet.close()','bare')+'</header><div class="scroll" id="review">Datei wird geöffnet …</div><div id="sheetActions"></div>'
  if(!sheet.open)sheet.showModal()
@@ -1073,40 +1651,45 @@ async function nextReport(){
 $('reports').onchange=e=>{queue=[...e.target.files];batch=[];if(queue.length>4){alert('Bitte wähle höchstens vier Dateien aus.');queue=[];return}if(queue.length)nextReport()}
 sheet.onclose=()=>{ticket++;sheet.classList.remove('reader');report?.pdf?.destroy();report=null;queue=[];batch=[];sheet.replaceChildren();$('reports').value=''}
 function stageReport(){
- if(!Number.isInteger(report.t))return;let pairs=[],seen=new Set()
- for(let row of $('marks').children){
- let [name,pts]=row.children,s=name.value.trim()
- if(!pts.checkValidity())return pts.reportValidity()
- if(pts.value==='')continue
- if(!s||seen.has(norm(s)))return alert('Bitte für jede Punktzahl ein eindeutiges Fach angeben.')
- seen.add(norm(s));pairs.push([s,+pts.value])
+ if(!validatePage())return; if(!Number.isInteger(report.t))return;let pairs=[],seen=new Set()
+ report.pages[report.page]=captureMarks()
+ for(let [pageNumber,entries] of Object.entries(report.pages))for(let [subject,value,meta] of entries){
+ if(meta?.unclear&&!meta.manual){alert('Seite '+pageNumber+' · '+subject+' noch unklar. Wähle das Notensystem oder entferne die Zeile.');return}
+ if(value==='')continue
+ if(!Number.isInteger(+value)||+value<0||+value>15)return alert('Seite '+pageNumber+' · Bitte 0 bis 15 Punkte eintragen.')
+ let s=subject.trim()
+
+
+
+ if(!s||s.length>60||seen.has(norm(s)))return alert('Bitte für jede Punktzahl ein eindeutiges Fach angeben.')
+ seen.add(norm(s));pairs.push([s,+value,!!(meta?.estimated&&!meta.manual)])
  }
  if(!pairs.length)return alert('Trage mindestens eine Punktzahl ein.')
  if(batch.some(a=>a.t===report.t))return alert('Dieses Halbjahr ist schon ausgewählt. Bitte prüfe die Zuordnung.')
  let item={t:report.t,pairs}
  if(queue.length){batch.push(item);report.pdf?.destroy();nextReport();return}
  let items=[...batch,item],rows=d.demo?[]:structuredClone(d.rows),conflicts=[]
- for(let {t,pairs} of items)for(let [s,p] of pairs){
+ for(let {t,pairs} of items)for(let [s,p,estimated] of pairs){
  let r=rows.find(x=>norm(x.name)===norm(s))
  if(!r){r=blank(s);rows.push(r)}
- if(!enrolled(r,t)||r.m[t].length){conflicts.push(r.name+' '+terms[t]);continue}
- r.m[t]=[{p,w:1,k:5}]
+ if(!enrolled(r,t)||r.m[t].some(n=>n.k===5)){conflicts.push(r.name+' '+terms[t]);continue}
+ r.m[t].push({p,w:1,k:5,...(estimated?{estimated:true}:{})})
  }
  if(rows.length>80)return alert('Maximal 80 Fächer.')
  let count=sum(items.map(a=>a.pairs.length))-conflicts.length
  if(!count)return alert('Alle Felder sind schon belegt oder abgewählt. Es wurde nichts geändert.')
- confirmAction('Zeugnisse übernehmen?',count+' Werte für '+items.map(a=>terms[a.t]).join(', ')+'.'+(d.demo?' Die Beispielnoten werden entfernt.':'')+(conflicts.length?' Bereits belegt oder abgewählt und übersprungen: '+conflicts.join(', '):''),'Übernehmen',()=>{
+ confirmAction('Zeugnisse übernehmen?',count+' Zeugniswerte (haben Vorrang vor Einzelnoten) für '+items.map(a=>terms[a.t]).join(', ')+'.'+(d.demo?' Die Beispielnoten werden entfernt.':'')+(conflicts.length?' Bereits belegt oder abgewählt und übersprungen: '+conflicts.join(', '):''),'Übernehmen',()=>{
  d.rows=rows;d.demo=false;d.t=report.t;score=null;detail=-1;sheet.close();save('Vor Zeugnisimport');go(0)})
 }
 
 function resultBox(a){
  const label=a.grade==null?'–':a.grade.toFixed(1).replace('.',',')
- return '<div class="forecast"><div><small>'+(a.issues.length?'Prognose gesperrt':'Voraussichtliches Abitur · 2027')+'</small><div class="gradeNumber">'+label+' <span>'+(a.issues.length?'Plan prüfen':a.total==null?'Noch keine Werte':a.total+' / 900 Punkte')+'</span></div></div><div class="blocks"><div>Kurse <b>'+(a.p1??'–')+' / 600</b></div><div>Prüfungen <b>'+(a.p2??'–')+' / 300</b></div></div></div>'
+ return '<div class="forecast"><div><small>'+(a.issues.length?'Prognose gesperrt':'Voraussichtliches Abitur · '+(d.year||2027))+'</small><div class="gradeNumber">'+label+' <span>'+(a.issues.length?'Plan prüfen':a.total==null?'Noch keine Werte':a.total+' / 900 Punkte')+'</span></div></div><div class="blocks"><div>Kurse <b>'+(a.p1??'–')+' / 600</b></div><div>Prüfungen <b>'+(a.p2??'–')+' / 300</b></div></div></div>'
 }
 function abiCard(){
  if(!d.abi)return '<section class="panel abi"><h2>Abi-Prüfungen und Prognose</h2><p>Wähle das Bundesland deiner Schule für deine Prognose.</p>'+btn('Bundesland wählen','statesDialog()','primary full')+'</section>'
  let a=calc()
- return '<section class="panel abi">'+resultBox(a)+'<small>'+a.title+' · '+(d.demo?'Beispieldaten · ':'')+(a.notes.length?'Grobe Schätzung':'Prognose · keine Zulassungsprüfung')+'</small><p>'+(esc(a.issues[0]||'')||(!a.count?'Trage zuerst deine Noten ein.':a.notes.length?'Alle ausgewählten Werte zählen. Prüfe Kursauswahl und Prüfungsfächer.':'Offene Halbjahre und Prüfungen folgen deinem bisherigen Niveau.'))+'</p>'+examLink()+btn('Prognose anpassen  ›','planner()','full')+'</section>'
+ return '<section class="panel abi">'+resultBox(a)+targetInfo(a)+(d.year&&d.year!==2027?'<p>Vergleich mit Regelmodell 2027 · abweichender Jahrgang</p>':'')+'<small>'+a.title+' · '+(d.demo?'Beispieldaten · ':'')+(a.notes.length?'Grobe Schätzung':'Prognose · keine Zulassungsprüfung')+'</small><p>'+(esc(a.issues[0]||'')||(!a.count?'Trage zuerst deine Noten ein.':a.notes.length?'Alle ausgewählten Werte zählen. Prüfe Kursauswahl und Prüfungsfächer.':'Offene Halbjahre und Prüfungen folgen deinem bisherigen Niveau.'))+'</p>'+examLink()+btn('Prognose anpassen  ›','planner()','full')+'</section>'
 }
 function planner(){
  if(d.demo)return confirmAction('Eigene Prüfungen planen?','Die Beispielnoten werden entfernt. Deine Fächer bleiben erhalten.','Loslegen',()=>{leaveDemo();save();planner()})
@@ -1128,7 +1711,7 @@ function drawPlan(keep=false){
  (code==='HB'?'<label>Projektarbeit · Punkte'+inputPlan('project',d.abi.project,'–')+'</label>':'')+
  '<h3>Kurse einbringen</h3><p>Tippe auf einen Wert, um ihn aus- oder einzuschließen. „~“ bedeutet geschätzt. Bei freien Fachnamen ordnest du unter „Fach bearbeiten“ den Fachbereich zu.</p>'+
  (a.need?'<p><b>'+a.high.length+' von '+a.need+' doppelt</b> · '+(code==='RP'?'Aus den ersten drei Prüfungen ermittelt.':'Die Prüfungsplätze bestimmen die Gewichtung. In Baden-Württemberg und Hamburg wählst du mit „2×“.')+'</p>':'')+
- (code==='SH'?btn('Kursvorschlag für Schleswig-Holstein','suggestNorth()','full')+'<p>Ersetzt nur deine Halbjahresauswahl. Prüfe danach die Pflichtkurse, insbesondere neue Fremdsprachen und Ersatzfächer.</p>':'')
+ btn('Halbjahre im Fach optimieren','planSuggestions()','full')+(code==='SH'?btn('Kursvorschlag für Schleswig-Holstein','suggestNorth()','full')+'<p>Ersetzt nur deine Halbjahresauswahl. Prüfe danach die Pflichtkurse, insbesondere neue Fremdsprachen und Ersatzfächer.</p>':'')
  $('planRows').innerHTML=a.rows.map(r=>'<section class="subjectPlan"><div class="flex spread"><b>'+esc(r.name)+'</b><div class="flex">'+(a.need&&code!=='RP'?toggle('2×',r.high,'planToggle('+r.i+',4)'):'')+toggle(r.exam?'P'+r.exam:'Prüfung',!!r.exam,'planToggle('+r.i+',5)')+'</div></div><div class="four">'+r.values.map((v,t)=>!enrolled(d.rows[r.i],t)?'<button disabled><small>'+terms[t]+'</small><br>frei</button>':toggle('<small>'+terms[t]+'</small><br>'+(v==null?'–':(r.known[t]==null?'~':'')+fmt(v)),!!(r.mask&(1<<t)),'planToggle('+r.i+','+t+')')).join('')+'</div></section>').join('')||'<p>Ergänze zuerst deine Fächer im Tab „Noten“.</p>'
 }
 function toggle(label,on,action){return '<button aria-pressed="'+on+'" onclick="'+action+'">'+label+'</button>'}
@@ -1199,7 +1782,7 @@ function suggestNorth(){
 }
 function sourceLinks(code){
  const link=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+t+' ↗</a>'
- return link(refs[states.indexOf(code)],'Landesregelung')+link(scaleURL,'KMK-Notentabelle')+(code==='SH'?link('https://www.landesgesetze.online/SH/OAPVO/32','Pflichtkurse'):'')
+ return link(code==='SH'?'https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/Oberstufe_2025':refs[states.indexOf(code)],'Landesregelung')+link(scaleURL,'KMK-Notentabelle')+(code==='SH'?link('https://www.landesgesetze.online/SH/OAPVO/32','Pflichtkurse'):'')
 }
 $('planner').onclose=()=>{save();$('planner').replaceChildren()}
 
@@ -1261,7 +1844,7 @@ function lesson(n){
  }else{
  art='<svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="currentColor" opacity=".1"/><path d="M22 40l12 12 24-26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
  title='Du bist bereit.'
- body='<p>'+(d.demo?'Du siehst gleich Beispieldaten. Tippe auf „＋ Fach“, um deine eigenen Fächer festzulegen.':'Tippe auf „＋ Fach“, um dein erstes Fach anzulegen.')+'</p>'
+ body=(d.demo||d.rows.length?'':btn('Halbjahr, Ziel & Fächer einrichten','finishGuide();setupProfile()','full'))+'<p>'+(d.demo?'Du siehst gleich Beispieldaten. Tippe auf „＋ Fach“, um deine eigenen Fächer festzulegen.':'Tippe auf „＋ Fach“, um dein erstes Fach anzulegen.')+'</p>'
  next='AbiNord öffnen'
  }
  let dots=n>=1&&n<=3?'<div class="dots" role="img" aria-label="Schritt '+n+' von 3">'+[1,2,3].map(i=>'<i class="'+(n===i?'on':'')+'"></i>').join('')+'</div>':''
